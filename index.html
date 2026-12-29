@@ -738,24 +738,49 @@ async function openChat(prefill){
 function closeChat(){$("chat").classList.remove("on");if(window.speechSynthesis)speechSynthesis.cancel()}
 async function ask(text){text=(text||"").trim();if(!text||S.busy)return;$("ci").value="";S.chat.forEach(m=>{if(m.fu)m.fu=[]});
  addMsg({role:"u",text});const m={role:"b",text:"",typing:true};addMsg(m);S.busy=true;
- const sample=await getSample();
- try{
-  if(!sample)throw {code:"none"};
-  const hist=S.chat.filter(x=>!x.typing&&x.text).slice(-12).map(x=>({role:x.role==="u"?"user":"assistant",content:x.text}));
-  while(hist.length&&hist[0].role!=="user")hist.shift();
-  hist[0]={role:"user",content:SYS()+"\n\nConversation:\n"+hist[0].content};
-  const opts={modelTier:"default",cache:false,onText:({text:t})=>{m.text=splitFU(t)[0];renderChat()}};
-  let canWeb=false;try{canWeb=S.web&&(await sample.limits()).webSearch}catch(e){}
-  if(canWeb){opts.webSearch=true}else{
-   m.places=[];m.foods=[];
-   opts.tools=[
-    {name:"show_places",description:"Show sight/place cards in the app",inputSchema:{type:"object",properties:{ids:{type:"array",items:{type:"string"}}},required:["ids"]},execute:i=>{(i.ids||[]).forEach(id=>{if(place(id)&&!m.places.includes(id))m.places.push(id)});return "shown"}},
-    {name:"show_food",description:"Show restaurant/cafe/sweets cards in the app",inputSchema:{type:"object",properties:{ids:{type:"array",items:{type:"string"}}},required:["ids"]},execute:i=>{(i.ids||[]).forEach(id=>{if(food(id)&&!m.foods.includes(id))m.foods.push(id)});return "shown"}},
-    {name:"build_plan",description:"Show an itinerary card. days: [{title,note,ids}] where ids are place or food ids from the catalog",inputSchema:{type:"object",properties:{title:{type:"string"},days:{type:"array",items:{type:"object",properties:{title:{type:"string"},note:{type:"string"},ids:{type:"array",items:{type:"string"}}}}}},required:["days"]},execute:i=>{m.plan={title:i.title,days:(i.days||[]).slice(0,10)};return "shown"}}]}
-  let r;try{r=await sample(hist,opts)}catch(e1){if(e1&&(e1.code==='not_granted'||e1.code==='rate_limited'))throw e1;delete opts.tools;delete opts.webSearch;m.text='';r=await sample(hist,opts)}
-  const [t,fu]=splitFU(r.text||m.text);m.text=t||m.text;m.fu=fu;if(r.sources)m.src=r.sources;
- }catch(e){const l=localAnswer(text);m.text=l.text;m.places=l.places;m.foods=l.foods;m.plan=l.plan;m.fu=l.fu;if(e&&e.code==="rate_limited")m.text=L("I'm getting many requests. Try again in a moment. Meanwhile: ","عندي طلبات كثيرة. جرّب بعد لحظة. وفي الأثناء: ")+m.text;if(e&&e.code==="not_granted")m.text=L("AI is off for this view. Here is what I know offline:\n","الذكاء معطّل هنا. هذا ما أعرفه دون اتصال:\n")+m.text}
- m.typing=false;S.busy=false;renderChat();if(S.speak)speakText(m.text)}
+try {
+  const history = S.chat
+    .slice(0, -2)
+    .filter(x => !x.typing && x.text)
+    .slice(-12)
+    .map(x => ({
+      role: x.role === "u" ? "user" : "model",
+      text: x.text
+    }));
+
+  const response = await fetch(
+    "https://yalla-ai.onrender.com/api/chat",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: text,
+        history
+      })
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Server error");
+  }
+
+  m.text = data.reply || "لم يصل رد من المساعد.";
+
+} catch (e) {
+  console.error("Yalla AI:", e);
+  m.text = "عذراً، تعذر الاتصال بالمساعد. حاول مرة ثانية.";
+} finally {
+  m.typing = false;
+  S.busy = false;
+  renderChat();
+
+  if (S.speak) speakText(m.text);
+}
+}
 /* offline fallback: rule-based guide (used when the AI service is unavailable) */
 let _dflt=0;
 const ALIAS={citadel:["citadel","amman citadel","القلعة","جبل القلعة","hercules"],theatre:["roman theatre","theater","theatre","المدرج"],jerash:["jerash","جرش"],ajloun:["ajloun","عجلون"],umqais:["umm qais","um qais","ام قيس","أم قيس"],madaba:["madaba","مادبا","mosaic","فسيفساء"],nebo:["nebo","نيبو","جبل نبو"],baptism:["baptism","bethany","المغطس","المغطس"],deadsea:["dead sea","البحر الميت","float","اطفو"],mujib:["mujib","موجب","wadi mujib"],karak:["karak","kerak","الكرك"],dana:["dana","دانا"],petra:["petra","batra","بترا","البتراء","treasury","الخزنة","monastery"],rum:["wadi rum","rum","وادي رم","رم","desert","صحراء","bedouin","بدو"],aqaba:["aqaba","العقبة","red sea","البحر الاحمر","البحر الأحمر","diving","snorkel","غوص"]};
