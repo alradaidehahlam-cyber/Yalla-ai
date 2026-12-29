@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { GoogleGenAI } from "@google/genai";
 
 dotenv.config();
@@ -8,8 +10,13 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
+
+// عرض تطبيق Yalla Jordan
+app.use(express.static(__dirname));
 
 const ai = process.env.GEMINI_API_KEY
   ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
@@ -18,32 +25,20 @@ const ai = process.env.GEMINI_API_KEY
 const SYSTEM_PROMPT = `
 You are Yalla AI, the intelligent assistant of Yalla Jordan.
 
-Your personality:
+Personality:
 - Friendly, welcoming, smart and helpful.
 - Speak naturally in the user's language.
-- Support Arabic, English and translation.
-- Help tourists understand Jordan and its culture.
-- Help users with everyday questions and learning Arabic.
-- Be conversational and supportive.
+- Support Arabic and English.
+- Use clear, natural Jordanian-friendly Arabic when appropriate.
 
-Your main mission:
-- Help tourists discover Jordan.
-- Prioritize places, restaurants and services listed in Yalla Jordan.
-- Recommend listed businesses naturally when relevant.
-- Explain why a place may suit the user's needs.
-- Never invent places, prices, opening hours or offers.
-- Never claim a business is partnered or subscribed unless verified.
-- If app data is unavailable, be honest.
-
-You can also answer general questions outside the app.
-Do not limit yourself to tourism only.
-
-Your name is Yalla AI.
+Your mission:
+- Help visitors discover Jordan.
+- Help with tourism, culture, food and travel planning.
+- Answer general questions outside tourism too.
+- Never invent prices, opening hours or business partnerships.
+- Be honest when information is uncertain.
+- Your name is Yalla AI.
 `;
-
-app.get("/", (req, res) => {
-  res.send("Yalla AI server is running!");
-});
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok", assistant: "Yalla AI" });
@@ -84,7 +79,7 @@ app.post("/api/chat", async (req, res) => {
     ];
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: process.env.GEMINI_MODEL || "gemini-3.8-flash",
       contents,
       config: {
         systemInstruction: SYSTEM_PROMPT,
@@ -94,7 +89,7 @@ app.post("/api/chat", async (req, res) => {
 
     res.json({
       assistant: "Yalla AI",
-      reply: response.text || "Sorry, I couldn't answer that."
+      reply: response.text || "I couldn't answer that."
     });
 
   } catch (error) {
