@@ -78,7 +78,12 @@ app.post("/api/chat", async (req, res) => {
       }
     ];
 
-    const response = await ai.models.generateContent({
+   let response;
+let lastError;
+
+for (let attempt = 0; attempt < 3; attempt++) {
+  try {
+    response = await ai.models.generateContent({
       model: process.env.GEMINI_MODEL || "gemini-3.8-flash",
       contents,
       config: {
@@ -86,6 +91,33 @@ app.post("/api/chat", async (req, res) => {
         maxOutputTokens: 1200
       }
     });
+
+    break;
+
+  } catch (error) {
+    lastError = error;
+
+    const errorText = String(
+      error.message || error
+    );
+
+    const retryable =
+      /503|429|UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|overloaded/i
+        .test(errorText);
+
+    if (!retryable || attempt === 2) {
+      throw error;
+    }
+
+    await new Promise(resolve =>
+      setTimeout(resolve, 1500 * (attempt + 1))
+    );
+  }
+}
+
+if (!response) {
+  throw lastError;
+}
 
     res.json({
       assistant: "Yalla AI",
