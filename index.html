@@ -736,6 +736,21 @@ async function openChat(prefill){
  getSample().then(()=>renderChatHead());getDict().then(()=>{$("mic").style.display=(DICT||window.SpeechRecognition||window.webkitSpeechRecognition)?"":"none"});
  if(typeof prefill==="string"&&prefill)ask(prefill);else setTimeout(()=>$("ci").focus(),350)}
 function closeChat(){$("chat").classList.remove("on");if(window.speechSynthesis)speechSynthesis.cancel()}
+ function getAIContext() {
+  return {
+    places: PLACES.map(p => ({
+      name: T(p.n),
+      description: T(p.d),
+      tip: T(p.tip)
+    })),
+    restaurants: Object.entries(INFO).map(([id, item]) => ({
+      id,
+      price: item.price ? T(item.price) : null,
+      hours: item.hours ? T(item.hours) : null,
+      menu: item.menu || []
+    }))
+  };
+} 
 async function ask(text){text=(text||"").trim();if(!text||S.busy)return;$("ci").value="";S.chat.forEach(m=>{if(m.fu)m.fu=[]});
  addMsg({role:"u",text});const m={role:"b",text:"",typing:true};addMsg(m);S.busy=true;
 try {
@@ -757,7 +772,8 @@ try {
       },
       body: JSON.stringify({
         message: text,
-        history
+        history,
+context: getAIContext()
       })
     }
   );
