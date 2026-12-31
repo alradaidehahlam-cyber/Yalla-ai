@@ -12,11 +12,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 a{color:var(--blue)}
 h1,h2,h3,h4,p{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-#app{position:relative;max-width:520px;height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
-@media(min-width:760px){body{display:grid;place-items:center}#app{height:min(900px,96vh);border-radius:36px;box-shadow:0 40px 90px rgba(11,37,64,.28);border:8px solid #0B2540}}
+#app{position:relative;width:100%;max-width:520px;height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:760px){.brand img{width:190px;height:62px}body{display:block;min-height:100vh;background:#eaf3f9}#app{width:min(100%,1440px);max-width:1440px;height:100dvh;min-height:720px;margin:0 auto;border-radius:0;box-shadow:none;border:0;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:76px minmax(0,1fr)}#top{grid-column:1/-1;grid-row:1;padding:12px 30px;border-bottom:1px solid var(--line)}#view{grid-column:2;grid-row:2;padding:22px clamp(24px,4vw,64px) 40px;max-width:1200px;width:100%;margin:0 auto}#tabs{position:relative;grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:24px 12px;background:#fff;border-top:0;border-inline-end:1px solid var(--line)}.tab{flex-direction:row;justify-content:flex-start;gap:12px;padding:13px 16px;border-radius:14px;font-size:.9rem}.tab.ask{margin:0}.tab.ask span.bub{width:34px;height:34px;border:0;box-shadow:none}.tab.ask span.bub .ic{width:19px;height:19px}.tab.on{background:var(--soft)}.hero{padding:2rem 2.2rem}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.hscroll{gap:1rem}.pc{min-width:220px}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mapbox{max-width:680px;margin:0 auto}.sec{margin-top:1.8rem}}
+@media(min-width:1100px){#app{grid-template-columns:260px minmax(0,1fr)}#view{padding-inline:clamp(40px,5vw,90px)}.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .top{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem .6rem;background:rgba(238,246,251,.9);backdrop-filter:blur(10px);z-index:5}
-.brand{display:flex;align-items:center;gap:.55rem;margin-inline-end:auto}
-.brand svg{width:38px;height:38px}
+.brand{display:flex;align-items:center;gap:.55rem;margin-inline-end:auto;min-width:0}
+.brand img{width:164px;height:58px;object-fit:contain;border-radius:0;background:#fff}.brand svg{width:38px;height:38px}
 .brand b{font-size:1.15rem;font-weight:800;line-height:1}.brand small{display:block;font-size:.55rem;letter-spacing:.32em;font-weight:700;color:var(--blue);margin-top:3px}
 .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.38rem .8rem;font-weight:700;font-size:.82rem}
 .ibtn{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
@@ -37,6 +38,7 @@ h1,h2,h3,h4,p{margin:0}
 .askbar{display:flex;align-items:center;gap:.6rem;background:#fff;color:var(--mut);border-radius:999px;padding:.7rem .9rem;font-weight:600;font-size:.92rem;position:relative;width:100%;text-align:start}
 .askbar .ic{color:var(--blue)}
 .askbar .mic{margin-inline-start:auto;width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--blue)}
+.govgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.3rem 0 .8rem}.govcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:.75rem .85rem;border:1px solid var(--line);border-radius:15px;background:#fff;text-align:start;font-weight:800}.govcard small{font-size:.7rem;color:var(--mut);font-weight:600}.govcard.on{border-color:var(--blue);background:var(--soft);color:var(--blue)}@media(min-width:760px){.govgrid{grid-template-columns:repeat(4,minmax(0,1fr))}#chat{inset:76px 0 0 260px;border-inline-start:1px solid var(--line)}#clog{max-width:980px;width:100%;margin:0 auto;padding-inline:24px}.cform{padding-inline:clamp(24px,6vw,100px)}}
 .chips{display:flex;gap:.45rem;overflow-x:auto;padding:.2rem 0 .3rem;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.42rem .9rem;font-weight:700;font-size:.82rem;white-space:nowrap}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -96,7 +98,7 @@ h1,h2,h3,h4,p{margin:0}
 #chat{position:absolute;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;transform:translateY(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 #chat.on{transform:none}
 .chead{display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:linear-gradient(135deg,#0B3B66,#1769AA);color:#fff}
-.chead .av{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.chead .av img{width:100%;height:100%;object-fit:contain;border-radius:50%;background:#fff}.av{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center}
 .chead b{display:block;font-size:1rem}.chead small{opacity:.85;font-size:.72rem;display:flex;align-items:center;gap:.35rem}.chead small i{width:7px;height:7px;border-radius:50%;background:#7FE8C8;display:block}
 .chead .ibtn{background:rgba(255,255,255,.16);border:0;color:#fff;width:36px;height:36px}.chead .ibtn.on{background:#fff;color:var(--blue)}
 #clog{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem}
@@ -132,11 +134,14 @@ h1,h2,h3,h4,p{margin:0}
 .chk{display:flex;gap:.7rem;align-items:center;padding:.55rem 0;border-top:1px dashed var(--line);font-size:.9rem}.chk:first-child{border:0}
 .chk i{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff}.chk.on i{background:var(--ok);border-color:var(--ok)}.chk.on span{color:var(--mut);text-decoration:line-through}
 .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.stat3 div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.7rem;text-align:center}.stat3 b{display:block;font-size:1.15rem;color:var(--blue)}.stat3 small{font-size:.68rem;color:var(--mut);font-weight:700}
-.note{font-size:.74rem;color:var(--mut);margin-top:.6rem}
+.menu-price{color:var(--blue);font-size:.82rem;margin-inline-start:.35rem}.team-demo{display:flex;flex-direction:column;gap:.2rem;padding:.75rem;margin:.7rem 0;border:1px dashed var(--blue2);border-radius:14px;background:#F5FAFE}.team-demo strong{color:var(--blue);font-size:1.05rem}.team-demo small{color:var(--mut)}.demo-menu{margin-top:.7rem}.note{font-size:.74rem;color:var(--mut);margin-top:.6rem}
 .empty{text-align:center;color:var(--mut);padding:1.4rem 1rem;border:1.5px dashed var(--line);border-radius:18px;font-size:.88rem}
 .fade{animation:fi .35s both}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sheet .cover .tagp{inset-inline-end:58px}
+.av{overflow:hidden}.av img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+@media(min-width:760px){.govgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:1.15rem}.hero h1{font-size:2rem}}
+@media(max-width:759px){.govgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" class="sr" aria-hidden="true"><defs><linearGradient id="yjg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A86D0"/><stop offset="1" stop-color="#0B3B66"/></linearGradient>
 <symbol id="yj" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="url(#yjg)"/><path d="M32 9.5c-9 0-15.5 6.6-15.5 14.8 0 10.8 15.5 26.2 15.5 26.2S47.5 35.1 47.5 24.3C47.5 16.1 41 9.5 32 9.5Z" fill="#fff"/><path d="M25.8 34V24.6a6.2 6.2 0 0 1 12.4 0V34Z" fill="#1769AA"/><path d="M29.2 34v-9a2.8 2.8 0 0 1 5.6 0v9Z" fill="#fff"/><path d="M17 54.5c9-4.2 21-4.2 30 0" fill="none" stroke="#7FE0E8" stroke-width="3.2" stroke-linecap="round"/></symbol></defs></svg>
@@ -156,6 +161,21 @@ const REGIONS = [
   { id: "rum", en: "Wadi Rum", ar: "وادي رم" },
   { id: "aqaba", en: "Aqaba", ar: "العقبة" }
 ];
+// Jordan's 12 governorates. Existing destination data is grouped below by its
+// current region IDs; this map connects those records to the governorate filters.
+const GOVERNORATES = [
+ {id:"amman",en:"Amman",ar:"عمّان"},{id:"irbid",en:"Irbid",ar:"إربد"},
+ {id:"zarqa",en:"Zarqa",ar:"الزرقاء"},{id:"balqa",en:"Balqa",ar:"البلقاء"},
+ {id:"mafraq",en:"Mafraq",ar:"المفرق"},{id:"jerash",en:"Jerash",ar:"جرش"},
+ {id:"ajloun",en:"Ajloun",ar:"عجلون"},{id:"madaba",en:"Madaba",ar:"مادبا"},
+ {id:"karak",en:"Karak",ar:"الكرك"},{id:"tafilah",en:"Tafilah",ar:"الطفيلة"},
+ {id:"maan",en:"Ma'an",ar:"معان"},{id:"aqaba",en:"Aqaba",ar:"العقبة"}
+];
+const GOV_REGION={amman:"amman",irbid:"north",zarqa:"zarqa",balqa:"madaba",mafraq:"mafraq",jerash:"north",ajloun:"north",madaba:"madaba",karak:"south",tafilah:"south",maan:"petra",aqaba:"aqaba"};
+const PLACE_GOV={salt:"balqa",pella:"irbid",shobak:"maan",feynan:"tafilah",iraqalamir:"amman",azraq:"zarqa",ummaljimal:"mafraq",jerash:"jerash",ajloun:"ajloun",umqais:"irbid",baptism:"balqa",karak:"karak",dana:"tafilah",petra:"maan",rum:"maan",aqaba:"aqaba"};
+const FOOD_GOV={umqrest:"irbid",lebhouse:"jerash",jrest:"jerash",artemis:"jerash",mans_ajloun:"ajloun",haret:"madaba",hikayet:"madaba",almandi:"madaba",mans_ds:"balqa",kingscastle:"karak",alfakhr:"karak",mans_dana:"tafilah",alsaraya:"maan",mans_rum:"maan",hani:"aqaba",nafisaaq:"aqaba",qarrib:"aqaba"};
+function govForRecord(x){if(x.gov)return x.gov;if(FOOD_GOV[x.id])return FOOD_GOV[x.id];if(PLACE_GOV[x.id])return PLACE_GOV[x.id];const r=x.r;return ({amman:"amman",north:"jerash",madaba:"madaba",south:"karak",petra:"maan",rum:"maan",aqaba:"aqaba"})[r]||"amman";}
+function govLabel(id){const g=GOVERNORATES.find(x=>x.id===id);return g?T(g):id;}
 
 const AIRPORTS = {
   amm: {
@@ -247,7 +267,77 @@ const PLACES = [
   { id: "aqaba", ll: [29.5321, 35.0063], r: "aqaba", h: 4, jp: false, photo: "Aqaba_Red_Sea.jpg",
     n: TX("Aqaba & the Red Sea", "العقبة والبحر الأحمر"),
     d: TX("Jordan's Red Sea gateway with coral reefs, snorkelling, diving, and a relaxed coastal vibe.", "بوابة الأردن على البحر الأحمر بشعابه المرجانية والغوص وأجوائه الساحلية الهادئة."),
-    tip: TX("Book diving or boat trips in advance during peak seasons.", "احجز رحلات الغوص والقوارب مسبقاً في المواسم المزدحمة.") }
+    tip: TX("Book diving or boat trips in advance during peak seasons.", "احجز رحلات الغوص والقوارب مسبقاً في المواسم المزدحمة.") },
+  { id: "azraq", ll: [31.834, 36.826], r: "zarqa", h: 2, jp: true, photo: "Qasr_Azraq.jpg",
+    n: TX("Azraq Wetland & Desert Castles", "الأزرق وقصور الصحراء"),
+    d: TX("Explore the oasis landscape and the historic desert castles east of Amman, including Qasr Azraq.", "اكتشف واحة الأزرق وقصور الصحراء التاريخية شرق عمّان، ومنها قصر الأزرق."),
+    tip: TX("Carry water and check wetland access and visitor information before travelling.", "خذ معك ماءً وتحقق من إمكانية زيارة المحمية ومعلومات الزوار قبل الانطلاق.") },
+  { id: "ummaljimal", ll: [32.327, 36.369], r: "mafraq", h: 2, jp: true, photo: "Umm_el-Jimal.jpg",
+    n: TX("Umm al-Jimal", "أم الجمال"),
+    d: TX("A remarkable basalt settlement in northern Jordan, known for its dark stone houses, churches and water systems.", "مستوطنة بازلتية مميزة في شمال الأردن، تشتهر ببيوتها الحجرية الداكنة وكنائسها وأنظمة المياه القديمة."),
+    tip: TX("Visit in daylight and wear shoes suitable for uneven stone paths.", "زُرها في النهار وارتدِ حذاءً مناسباً للممرات الحجرية غير المستوية.") },
+  { id: "salt", ll: [32.039, 35.727], r: "balqa", h: 2, jp: false, photo: "As-Salt_Jordan.jpg",
+    n: TX("As-Salt Historic City", "مدينة السلط التراثية"),
+    d: TX("A UNESCO-listed historic hill town known for yellow-stone architecture, old merchant houses and lively streets.", "مدينة جبلية تراثية مدرجة على قائمة اليونسكو، تشتهر بالمباني الحجرية الصفراء وبيوت التجار القديمة وشوارعها الحيوية."),
+    tip: TX("Explore on foot; the historic centre has steep lanes and stairs.", "استكشفها مشياً؛ وسط المدينة التاريخي فيه شوارع منحدرة ودرج.") },
+  { id: "pella", ll: [32.455, 35.619], r: "irbid", h: 2, jp: true, photo: "Pella_Jordan.jpg",
+    n: TX("Pella (Tabaqat Fahl)", "بيلا (طبقة فحل)"),
+    d: TX("A layered archaeological site in the Jordan Valley with remains from several ancient periods.", "موقع أثري متعدد الطبقات في وادي الأردن، يضم آثاراً من عصور تاريخية مختلفة."),
+    tip: TX("Bring water and allow time for uneven paths and exposed ruins.", "خذ ماءً معك وخصص وقتاً للممرات غير المستوية والآثار المكشوفة للشمس.") },
+  { id: "shobak", ll: [30.522, 35.561], r: "maan", h: 2, jp: true, photo: "Shobak_Castle.jpg",
+    n: TX("Shobak Castle", "قلعة الشوبك"),
+    d: TX("A Crusader-era hilltop fortress south of Petra, with stone passages and wide mountain views.", "قلعة جبلية من عصر الحروب الصليبية جنوب البتراء، فيها ممرات حجرية وإطلالات جبلية واسعة."),
+    tip: TX("Combine it with Little Petra or a drive along the King's Highway.", "يمكن دمجها مع البتراء الصغيرة أو جولة على الطريق الملوكي.") },
+  { id: "feynan", ll: [30.602, 35.438], r: "tafilah", h: 3, jp: false, photo: "Feynan_Ecolodge.jpg",
+    n: TX("Feynan & Wadi Araba", "فينان ووادي عربة"),
+    d: TX("A remote desert landscape on the edge of Dana Biosphere Reserve, known for hiking and low-impact eco-tourism.", "منطقة صحراوية نائية على أطراف محمية ضانا، معروفة بالمشي والسياحة البيئية منخفضة الأثر."),
+    tip: TX("Arrange transport and accommodation in advance; access roads can require a suitable vehicle.", "رتّب المواصلات والإقامة مسبقاً؛ بعض طرق الوصول تحتاج مركبة مناسبة.") },
+  { id: "iraqalamir", ll: [31.91, 35.75], r: "amman", h: 2, jp: false, photo: "Iraq_al-Amir_Qasr_al-Abd.jpg",
+    n: TX("Iraq al-Amir & Qasr al-Abd", "عراق الأمير وقصر العبد"),
+    d: TX("A scenic valley west of Amman with the monumental Hellenistic Qasr al-Abd and nearby heritage sites.", "وادي جميل غرب عمّان يضم قصر العبد الهلنستي الأثري ومواقع تراثية قريبة."),
+    tip: TX("Check road conditions and opening arrangements before setting out.", "تحقق من حالة الطريق وترتيبات الزيارة قبل الانطلاق.") },
+
+  /* Additional destinations to deepen governorate coverage */
+  { id:"rainbow", ll:[31.9508,35.9297], r:"amman", gov:"amman", h:1.5, jp:false,
+    n:TX("Rainbow Street", "شارع الرينبو"),
+    d:TX("A lively historic Amman street with cafés, independent shops, galleries and views over the old city.", "شارع حيوي في عمّان يضم مقاهي ومحلات مستقلة ومعارض وإطلالات على المدينة القديمة."),
+    tip:TX("Walk in the late afternoon and explore the nearby Jabal Amman lanes.", "تمشّى بعد العصر واستكشف شوارع جبل عمّان القريبة.") },
+  { id:"dar_saraya", ll:[32.5556,35.8500], r:"north", gov:"irbid", h:1.5, jp:false,
+    n:TX("Dar As-Saraya Museum", "متحف دار السرايا"),
+    d:TX("A heritage house in central Irbid presenting local history and archaeological finds from the north of Jordan.", "بيت تراثي في وسط إربد يعرض تاريخ المنطقة ولقى أثرية من شمال الأردن."),
+    tip:TX("Combine the visit with a walk through central Irbid; confirm museum access before travelling.", "ادمج الزيارة مع جولة في وسط إربد، وتأكد من إتاحة المتحف قبل الذهاب.") },
+  { id:"wadi_rayyan", ll:[32.4310,35.6760], r:"north", gov:"irbid", h:2, jp:false,
+    n:TX("Wadi Al-Rayyan", "وادي الريان"),
+    d:TX("A green valley area in northern Jordan known for seasonal water, orchards and countryside scenery.", "منطقة وادٍ خضراء في شمال الأردن تشتهر بالمياه الموسمية والبساتين والمناظر الريفية."),
+    tip:TX("Conditions vary by season; check local access and avoid entering flowing water after rain.", "تختلف الظروف حسب الموسم؛ تحقق من إمكانية الوصول وتجنب مجاري المياه بعد المطر.") },
+  { id:"wadi_shueib", ll:[32.0800,35.7200], r:"madaba", gov:"balqa", h:2, jp:false,
+    n:TX("Wadi Shu'aib", "وادي شعيب"),
+    d:TX("A scenic valley west of Amman with agricultural terraces, streams in season and rural landscapes.", "وادٍ جميل غرب عمّان يتميز بالمدرجات الزراعية والجداول الموسمية والمشاهد الريفية."),
+    tip:TX("Use caution on narrow winding roads and check weather after rainfall.", "انتبه للطرق الضيقة والمتعرجة وتحقق من الطقس بعد هطول المطر.") },
+  { id:"umm_ar_rasas", ll:[31.5000,35.9200], r:"madaba", gov:"madaba", h:2, jp:true,
+    n:TX("Umm ar-Rasas", "أم الرصاص"),
+    d:TX("A UNESCO World Heritage archaeological site known for its Byzantine churches and exceptional mosaic floors.", "موقع أثري مدرج على قائمة التراث العالمي لليونسكو، يشتهر بكنائسه البيزنطية وأرضيات الفسيفساء المميزة."),
+    tip:TX("Bring water and sun protection; the site is exposed and requires walking.", "خذ معك الماء وواقي الشمس؛ الموقع مكشوف ويتطلب المشي.") },
+  { id:"little_petra", ll:[30.3820,35.4490], r:"petra", gov:"maan", h:2, jp:true,
+    n:TX("Little Petra (Siq al-Barid)", "البتراء الصغيرة (سيق البرِد)"),
+    d:TX("A Nabataean site north of Petra, with a narrow canyon, carved façades, painted rooms and ancient caravan features.", "موقع نبطي شمال البتراء يضم ممراً صخرياً ضيقاً وواجهات منحوتة وغرفاً مزينة وآثاراً مرتبطة بالقوافل القديمة."),
+    tip:TX("Pair it with Petra, but allow separate time and check current access arrangements.", "يمكن دمجها مع البتراء، لكن خصص لها وقتاً مستقلاً وتحقق من ترتيبات الدخول.") },
+  { id:"buseira", ll:[30.7330,35.6100], r:"south", gov:"tafilah", h:2, jp:false,
+    n:TX("Busayra Archaeological Site", "موقع بصيرا الأثري"),
+    d:TX("An archaeological area associated with the historic settlement of Busayra in Tafilah Governorate.", "منطقة أثرية مرتبطة بمستوطنة بصيرا التاريخية في محافظة الطفيلة."),
+    tip:TX("Arrange local directions in advance; visitor facilities may be limited.", "رتب إرشادات الوصول محلياً مسبقاً؛ قد تكون خدمات الزوار محدودة.") },
+  { id:"aqaba_fort", ll:[29.5220,35.0050], r:"aqaba", gov:"aqaba", h:1, jp:false,
+    n:TX("Aqaba Fort", "قلعة العقبة"),
+    d:TX("A historic fort near the waterfront, close to central Aqaba and the archaeological museum area.", "قلعة تاريخية قرب الواجهة البحرية ووسط العقبة ومنطقة المتحف الأثري."),
+    tip:TX("Combine it with the waterfront and the old town on a short walking visit.", "ادمجها مع الواجهة البحرية والبلدة القديمة في جولة مشي قصيرة.") },
+  { id:"qasr_amra", ll:[32.3170,36.5900], r:"zarqa", gov:"zarqa", h:1.5, jp:true,
+    n:TX("Qasr Amra", "قصر عمرة"),
+    d:TX("A UNESCO-listed Umayyad desert castle famous for its early Islamic wall paintings and bath complex.", "قصر صحراوي أموي مدرج على قائمة اليونسكو، يشتهر برسوماته الجدارية الإسلامية المبكرة ومجمع الحمّام."),
+    tip:TX("Check the road and site access before departure; it is a remote desert visit.", "تحقق من الطريق وإمكانية الدخول قبل الانطلاق؛ الموقع في منطقة صحراوية نائية.") },
+  { id:"burqu", ll:[32.4000,37.0000], r:"mafraq", gov:"mafraq", h:3, jp:false,
+    n:TX("Burqu' Nature Reserve", "محمية برقع الطبيعية"),
+    d:TX("A remote desert reserve in eastern Jordan with volcanic landscapes, seasonal wetlands and wildlife habitats.", "محمية صحراوية نائية في شرق الأردن تضم تضاريس بركانية ومسطحات مائية موسمية وموائل للحياة البرية."),
+    tip:TX("Visit only with suitable transport and advance local arrangements; do not assume facilities are available.", "لا تزُرها إلا بمركبة مناسبة وترتيبات محلية مسبقة؛ لا تفترض توفر الخدمات.") },
 ];
 
 // Authentic restaurant names — NO dubbed or awkward literal translations
@@ -324,7 +414,19 @@ const FOOD = [
   { id: "mans_rum", r: "rum", t: "restaurant", name: "Zarb or mansaf at your Wadi Rum camp | زرب أو منسف في مخيمك بوادي رم", addr: TX("Wadi Rum village and camps", "قرية وادي رم والمخيمات"), k: TX("Meals are usually part of the camp. Ask the camp to cook zarb (desert-oven meal) or mansaf, and confirm when you book.", "الوجبات عادة ضمن المخيم. اطلب من المخيم زرب (طبخ في فرن رملي) أو منسف، وأكّد عند الحجز."), tg: ["mansaf", "zarb", "camp"], q: "Wadi Rum camp dinner zarb", guide: true },
   { id: "hani", r: "aqaba", t: "sweets", name: "Hani Ali | هاني علي", addr: TX("Aqaba", "العقبة"), k: TX("Traditional sweets and ice cream.", "حلويات تقليدية وبوظة."), tg: ["sweets", "icecream"], q: "Hani Ali sweets Aqaba" },
   { id: "nafisaaq", r: "aqaba", t: "sweets", name: "Nafisa Sweets | حلويات نفيسة", addr: TX("Ayla area, Al-Rasheed St, Aqaba", "منطقة أيلة، شارع الرشيد، العقبة"), k: TX("Arabic sweets; not yet tried by our team.", "حلويات عربية؛ لم يجرّبه فريقنا بعد."), tg: ["sweets"], q: "Nafisa Sweets Aqaba" },
-  { id: "qarrib", r: "aqaba", t: "restaurant", name: "Qarrib wa Sharab (local mansaf) | قرّب وشرب للمنسف البلدي", addr: TX("Aqaba", "العقبة"), k: TX("A simple local place with one dish on the menu: mansaf. It has no English sign, so ask locals.", "مكان محلي بسيط قائمته طبق واحد: المنسف. ما في لوحة بالإنجليزي، اسأل الناس."), tg: ["mansaf"], q: "قرب وشرب للمنسف البلدي العقبة" }
+  { id: "qarrib", r: "aqaba", t: "restaurant", name: "Qarrib wa Sharab (local mansaf) | قرّب وشرب للمنسف البلدي", addr: TX("Aqaba", "العقبة"), k: TX("A simple local place with one dish on the menu: mansaf. It has no English sign, so ask locals.", "مكان محلي بسيط قائمته طبق واحد: المنسف. ما في لوحة بالإنجليزي، اسأل الناس."), tg: ["mansaf"], q: "قرب وشرب للمنسف البلدي العقبة" },
+
+  /* Zarqa Governorate */
+  { id: "pizza_alkabeer", r: "zarqa", t: "restaurant", name: "Pizza Alkabeer | بيتزا الكبير", addr: TX("Prince Faisal Hospital roundabout, Al-Nakheel St, Zarqa", "دوار مستشفى الأمير فيصل، شارع النخيل، الزرقاء"), k: TX("Local pizza spot; visitor listings mention pizza and takeaway.", "مطعم بيتزا محلي؛ تشير قوائم الزوار إلى البيتزا والطلبات الخارجية."), tg: ["pizza","takeaway"], q: "Pizza Alkabeer Az Zarqa Jordan", gov:"zarqa" },
+  /* Mafraq Governorate */
+  { id: "mazaj_mafraq", r: "mafraq", t: "restaurant", name: "Mazaj House | بيت مزاج", addr: TX("Army Street, Al-Mafraq", "شارع الجيش، المفرق"), k: TX("Casual restaurant and café; visitor listings mention burgers, fries and coffee.", "مطعم ومقهى غير رسمي؛ تذكر قوائم الزوار البرغر والبطاطا والقهوة."), tg: ["burger","cafe","casual"], q: "Mazaj House Al Mafraq Jordan", gov:"mafraq" },
+  { id: "qasr_umayyad", r: "mafraq", t: "restaurant", name: "Umayyad Palace Restaurant | مطعم قصر الأمويين", addr: TX("Al-Mafraq", "المفرق"), k: TX("Traditional dining; visitor reviews frequently mention mansaf.", "مطعم بأطباق تقليدية؛ تذكر مراجعات الزوار المنسف بشكل متكرر."), tg: ["mansaf","jordanian"], q: "مطعم قصر الأمويين المفرق", gov:"mafraq" },
+  { id: "zorona_mafraq", r: "mafraq", t: "restaurant", name: "Restaurant Zorona | مطعم زورونا", addr: TX("King Talal St, Al-Mafraq", "شارع الملك طلال، المفرق"), k: TX("Casual local restaurant; visitor listings mention hummus, salads and falafel.", "مطعم محلي؛ تذكر قوائم الزوار الحمص والسلطات والفلافل."), tg: ["hummus","falafel","salads"], q: "Restaurant Zorona Al Mafraq Jordan", gov:"mafraq" },
+  /* Balqa Governorate */
+  { id: "abu_mahmoud_salt", r: "balqa", t: "street", name: "Abu Mahmoud Restaurant | مطعم أبو محمود", addr: TX("Hamam Street, As-Salt", "شارع الحمّام، السلط"), k: TX("Popular breakfast stop; visitors mention hummus, fuul, falafel and chicken liver.", "وجهة فطور شعبية؛ يذكر الزوار الحمص والفول والفلافل وكبدة الدجاج."), tg: ["breakfast","hummus","falafel"], q: "مطعم ابو محمود السلط", gov:"balqa" },
+  { id: "jordan_stars_salt", r: "balqa", t: "restaurant", name: "Jordan Stars Restaurant | مطعم نجوم الأردن", addr: TX("Jordan Valley View, As-Salt", "إطلالة وادي الأردن، السلط"), k: TX("Restaurant with a Jordan Valley view; visitor reports place it in a mid-range price band.", "مطعم بإطلالة على وادي الأردن؛ تضعه إفادات الزوار ضمن الفئة السعرية المتوسطة."), tg: ["view","family"], q: "Jordan Stars Restaurant As Salt Jordan", gov:"balqa" },
+  { id: "ain_farkha_salt", r: "balqa", t: "restaurant", name: "3een el Farkha wel Deek | عين الفرخة والديك", addr: TX("Prince Faisal St, As-Salt", "شارع الأمير فيصل، السلط"), k: TX("Local restaurant; visitor listings mention breakfast, lunch and poultry dishes.", "مطعم محلي؛ تذكر قوائم الزوار الفطور والغداء وأطباق الدجاج."), tg: ["breakfast","chicken","family"], q: "3een el farkha wel deek As Salt", gov:"balqa" },
+  { id: "chili_house_salt", r: "balqa", t: "restaurant", name: "Chili House Salt | تشيلي هاوس السلط", addr: TX("Salt Highway, As-Salt", "طريق السلط، السلط"), k: TX("Casual restaurant with visitor mentions of chili fries and meals.", "مطعم غير رسمي؛ يذكر الزوار بطاطا تشيلي والوجبات."), tg: ["fries","casual"], q: "Chili House Salt Jordan", gov:"balqa" },
 ];
 
 // Ratings, prices and menu highlights come from public traveller reviews and guide sites (source named on each card).
@@ -362,7 +464,17 @@ const INFO = {
   jafra: { price: TX("Reviewers call prices reasonable. We found no rating figure.", "الزوار بيقولوا الأسعار معقولة. ما لقينا رقم تقييم."),
     menu: [["Lamb kofta kebab | كباب كفتة"],["Lamb shoulder | كتف خروف"],["Soups and mezze | شوربات ومقبلات"],["Shisha and juices | أرجيلة وعصائر"]] },
   alibaba: { price: TX("Reviewers say prices are reasonable, but drinks raise the bill. We found no rating figure.", "الزوار بيقولوا الأسعار معقولة بس المشروبات بتزيد الحساب. ما لقينا رقم تقييم."),
-    menu: [["Fresh fish and seafood | سمك ومأكولات بحرية"],["Lamb hummus | حمص باللحمة"],["Cheese fatayer | فطاير جبنة"]] }
+    menu: [["Fresh fish and seafood | سمك ومأكولات بحرية"],["Lamb hummus | حمص باللحمة"],["Cheese fatayer | فطاير جبنة"]] },
+
+  pizza_alkabeer:{rate:[4.4,"36","Google (listing)"],price:TX("Visitor listing reports about JD 1–5 per person; confirm current menu and delivery prices.","قائمة الزوار تذكر نحو 1–5 دنانير للشخص؛ أكّد أسعار المنيو والتوصيل الحالية."),menu:[["Pizza | بيتزا"]],source:"https://restaurantguru.com/Pizza-Alkabeer-Az-Zarqa"},
+  mazaj_mafraq:{rate:[4.6,"433","Google (listing)"],price:TX("Visitor listing reports a broad JD 1–15 range per person; individual reviews vary.","قائمة الزوار تذكر نطاقاً واسعاً 1–15 ديناراً للشخص؛ وتختلف إفادات الزوار."),menu:[["Burgers | برغر"],["Fries | بطاطا مقلية"],["Coffee | قهوة"]],source:"https://restaurantguru.com/Mazaj-House-Al-Mafraq"},
+  qasr_umayyad:{rate:[4.3,"122","Google (listing)"],price:TX("Visitor listing reports about JD 5–25 per person; mansaf is frequently mentioned.","قائمة الزوار تذكر نحو 5–25 ديناراً للشخص؛ ويُذكر المنسف كثيراً."),menu:[["Mansaf | منسف"]],source:"https://restaurantguru.com/amp/mtam-alqsr-alamwyyn-Al-Mafraq"},
+  zorona_mafraq:{rate:[4.0,"244","Google (listing)"],price:TX("Visitor listing reports about JD 1–5 per person; confirm current menu.","قائمة الزوار تذكر نحو 1–5 دنانير للشخص؛ أكّد المنيو الحالي."),menu:[["Hummus | حمص"],["Salads | سلطات"],["Falafel | فلافل"],["Poultry dishes | أطباق دجاج"]],source:"https://restaurantguru.com/Restaurant-Zorona-Al-Mafraq"},
+  abu_mahmoud_salt:{rate:[4.9,"41","Google (listing)"],price:TX("Visitor listing reports about JD 1–5 per person; breakfast items are mentioned.","قائمة الزوار تذكر نحو 1–5 دنانير للشخص؛ وتُذكر أصناف الفطور."),menu:[["Hummus | حمص"],["Fuul | فول"],["Falafel | فلافل"],["Chicken liver | كبدة دجاج"]],source:"https://restaurantguru.com/amp/mtam-abw-mhmwd-As-Salt"},
+  jordan_stars_salt:{price:TX("Visitor listing reports about JD 5–25 per person; prices are not an official menu quote.","قائمة الزوار تذكر نحو 5–25 ديناراً للشخص؛ وليست تسعيرة من منيو رسمي."),menu:[["Restaurant menu varies | تختلف أصناف المنيو"]],source:"https://restaurantguru.com/Jordan-Stars-Restaurant-As-Salt"},
+  ain_farkha_salt:{rate:[4.0,"690","Google (listing)"],price:TX("Visitor listing reports about JD 1–5 per person; confirm current menu.","قائمة الزوار تذكر نحو 1–5 دنانير للشخص؛ أكّد المنيو الحالي."),menu:[["Breakfast dishes | أطباق فطور"],["Poultry dishes | أطباق دجاج"]],source:"https://restaurantguru.com/3een-el-farkha-wel-deek-Restaurant-As-Salt"},
+  chili_house_salt:{rate:[4.3,"44","Google (listing)"],price:TX("Visitor listing reports about JD 5–10 per person; confirm current menu.","قائمة الزوار تذكر نحو 5–10 دنانير للشخص؛ أكّد المنيو الحالي."),menu:[["Chili fries | بطاطا تشيلي"],["Casual meals | وجبات متنوعة"]],source:"https://restaurantguru.com/Chili-House-Salt-As-Salt"}
+
 };
 
 const CAR_BRANDS = [
@@ -452,6 +564,17 @@ const PX = {
   hl:[TX("Snorkelling and diving on coral reefs","غوص وغطس على الشعاب المرجانية"),TX("Aqaba Fort and museum","قلعة العقبة والمتحف"),TX("Fresh seafood on the waterfront","مأكولات بحرية طازجة على الواجهة البحرية")],
   fact:TX("Jordan's only seaport and an easy base for Wadi Rum (about 1 hour) and Petra (about 2 hours).","ميناء الأردن الوحيد وقاعدة سهلة لوادي رم (ساعة) والبتراء (ساعتان).")}
 };
+
+PX.azraq={best:TX("October–April, early morning","تشرين الأول–نيسان، الصباح الباكر"),dur:TX("2–3 h","2–3 ساعات"),fee:TX("Check current site and reserve fees before visiting","تحقق من رسوم الموقع والمحمية قبل الزيارة"),hl:[TX("Qasr Azraq basalt fortress","قلعة قصر الأزرق البازلتية"),TX("Azraq Wetland Reserve","محمية الأزرق المائية"),TX("Qasr Amra and Qasr Kharana nearby","قصر عمرة وقصر خرّانة بالقرب منها")],fact:TX("Azraq was a vital oasis on historic desert routes.","كانت الأزرق واحة مهمة على طرق الصحراء التاريخية.")};
+PX.ummaljimal={best:TX("Spring or autumn, daylight","الربيع أو الخريف، خلال النهار"),dur:TX("1.5–2 h","ساعة ونصف إلى ساعتين"),fee:TX("Check current admission arrangements","تحقق من ترتيبات الدخول الحالية"),hl:[TX("Basalt houses and courtyards","بيوت وساحات من البازلت"),TX("Historic churches and barracks","كنائس وثكنات تاريخية"),TX("Ancient water collection systems","أنظمة تجميع المياه القديمة")],fact:TX("The settlement is built largely from local black basalt.","بُنيت المستوطنة إلى حد كبير من حجر البازلت الأسود المحلي.")};
+
+
+PX.salt={best:TX("Spring and autumn","الربيع والخريف"),dur:TX("2–3 h","2–3 ساعات"),fee:TX("Historic walking routes are generally free; check museums separately","مسارات وسط البلد عادة مجانية؛ تحقق من رسوم المتاحف بشكل منفصل"),hl:[TX("Heritage houses and yellow-stone streets","بيوت تراثية وشوارع الحجر الأصفر"),TX("Al-Khader Church and local museums","كنيسة الخضر والمتاحف المحلية"),TX("Traditional cafés and craft shops","مقاهٍ تقليدية ومحلات حرف")],fact:TX("As-Salt is recognised for its distinctive urban hospitality and historic architecture.","تشتهر السلط بعمارتها التاريخية وطابعها الاجتماعي المضياف.")};
+PX.pella={best:TX("Morning or late afternoon","الصباح أو آخر النهار"),dur:TX("1.5–2 h","ساعة ونصف إلى ساعتين"),fee:TX("Check current admission fees","تحقق من رسوم الدخول الحالية"),hl:[TX("Ancient settlement terraces","مصاطب المستوطنة القديمة"),TX("Remains from multiple periods","آثار من عصور متعددة"),TX("Jordan Valley views","إطلالات على وادي الأردن")],fact:TX("Pella is one of the Decapolis cities known in antiquity as Pella.","بيلا واحدة من مدن الديكابولس وعُرفت قديماً باسم بيلا.")};
+PX.shobak={best:TX("Morning, spring or autumn","الصباح، الربيع أو الخريف"),dur:TX("1–1.5 h","ساعة إلى ساعة ونصف"),fee:TX("Check current admission fees","تحقق من رسوم الدخول الحالية"),hl:[TX("Crusader fortress walls","أسوار القلعة الصليبية"),TX("Underground passages and chambers","ممرات وغرف تحت الأرض"),TX("Panoramic mountain views","إطلالات جبلية بانورامية")],fact:TX("The fortress was built by the Crusaders in the early 12th century.","بنى الصليبيون القلعة في أوائل القرن الثاني عشر.")};
+PX.feynan={best:TX("October–April","تشرين الأول–نيسان"),dur:TX("Half day to overnight","نصف يوم إلى مبيت"),fee:TX("Activities and stays are booked separately","الأنشطة والإقامة تُحجز بشكل منفصل"),hl:[TX("Desert hiking routes","مسارات مشي صحراوية"),TX("Eco-lodge and stargazing","نُزل بيئي ومراقبة النجوم"),TX("Copper-mining heritage","تراث تعدين النحاس")],fact:TX("Feynan lies in the southern part of Dana Biosphere Reserve.","تقع فينان في الجزء الجنوبي من محمية ضانا للمحيط الحيوي.")};
+PX.iraqalamir={best:TX("Morning or late afternoon","الصباح أو آخر النهار"),dur:TX("1–2 h","ساعة إلى ساعتين"),fee:TX("Check current site access","تحقق من إمكانية الدخول الحالية"),hl:[TX("Qasr al-Abd monument","موقع قصر العبد"),TX("Caves and nearby heritage sites","الكهوف والمواقع التراثية القريبة"),TX("Valley scenery","مناظر الوادي")],fact:TX("Qasr al-Abd is a rare large Hellenistic monument in Jordan.","قصر العبد معلم هلنستي كبير ونادر في الأردن.")};
+
 const SEASONS=[
  {m:TX("Mar–May","آذار–أيار"),t:TX("Spring","الربيع"),d:TX("Best overall. Warm days, green hills, wildflowers. Busy at Petra.","الأفضل عموماً. أيام دافئة وتلال خضراء وأزهار. البتراء مزدحمة."),ic:"sun"},
  {m:TX("Jun–Aug","حزيران–آب"),t:TX("Summer","الصيف"),d:TX("Hot, up to the 40s °C in the south and Dead Sea. Go early; quiet sites.","حار وقد يصل إلى الأربعينات جنوباً والبحر الميت. ابدأ باكراً؛ المواقع أهدأ."),ic:"sun"},
@@ -514,14 +637,18 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const S={lang:lsGet("yj2_lang")||"en",air:lsGet("yj2_air")||"amm",tab:"home",trip:(()=>{try{return JSON.parse(lsGet("yj2_trip")||"[]")}catch(e){return []}})(),
- chk:(()=>{try{return JSON.parse(lsGet("yj2_chk")||"{}")}catch(e){return {}}})(),reg:"all",freg:"all",ftype:"all",fq:"",more:"trip",sel:null,chat:[],web:false,speak:false,busy:false};
+ chk:(()=>{try{return JSON.parse(lsGet("yj2_chk")||"{}")}catch(e){return {}}})(),reg:"all",freg:"all",ftype:"all",fq:"",more:"trip",sel:null,chat:[],web:false,speak:false,voiceMode:false,busy:false};
 const T=o=>o?(o[S.lang]||o.en):"";
+
+const PX_DEFAULT={best:TX("Spring or autumn; check local conditions","الربيع أو الخريف؛ تحقق من الظروف المحلية"),dur:TX("1–2 h","ساعة إلى ساعتين"),fee:TX("Check current official information before visiting","تحقق من المعلومات الرسمية الحالية قبل الزيارة"),hl:[TX("Explore the main site and surroundings","استكشف الموقع ومحيطه"),TX("Ask locally about access and visitor facilities","اسأل محلياً عن الوصول وخدمات الزوار"),TX("Allow time for walking and photographs","خصص وقتاً للمشي والتصوير")],fact:TX("Conditions and visitor arrangements can change; confirm details before travelling.","قد تتغير الظروف وترتيبات الزيارة؛ تأكد من التفاصيل قبل الانطلاق.")};
+function placeInfo(id){return PX[id]||PX_DEFAULT}
+
 const L=(en,ar)=>S.lang==="ar"?ar:en;
 const $=id=>document.getElementById(id);
 const mapsLL=ll=>`https://www.google.com/maps/search/?api=1&query=${ll[0]},${ll[1]}`;
 const mapsQ=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const photoUrl=f=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=700`;
-const regName=id=>{const r=REGIONS.find(x=>x.id===id);return r?T(r):id};
+const regName=id=>{const r=REGIONS.find(x=>x.id===id);return r?T(r):govLabel(id)};
 const fname=f=>{const p=f.name.split("|").map(s=>s.trim());return S.lang==="ar"?(p[1]||p[0]):p[0]};
 const place=id=>PLACES.find(p=>p.id===id), food=id=>FOOD.find(f=>f.id===id);
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
@@ -530,8 +657,8 @@ const inTrip=k=>S.trip.includes(k);
 function toggleTrip(k){const i=S.trip.indexOf(k);if(i>=0){S.trip.splice(i,1);toast(L("Removed from your trip","أُزيل من رحلتك"))}else{S.trip.push(k);toast(L("Added to your trip","أُضيف إلى رحلتك"))}saveTrip();render();if(S.sel)openSheet(S.sel.kind,S.sel.id,true)}
 
 /* ===== covers ===== */
-const PCOL={citadel:["#0B3B66","#1769AA"],theatre:["#1B4F8A","#3B82C4"],jerash:["#0F5E73","#2AA0B3"],ajloun:["#0E6B5E","#2AB09A"],umqais:["#20508F","#5A8FD0"],madaba:["#3A3F9E","#6B74DD"],nebo:["#2B4A86","#6F93D2"],baptism:["#0B6B8F","#3CB6D6"],deadsea:["#0A4F7A","#2FA4C9"],mujib:["#135E86","#3AA8B8"],karak:["#2A3F7C","#5F78C2"],dana:["#0F6A55","#34B08C"],petra:["#2E2A8A","#7A6FE0"],rum:["#4B2E95","#9A7BE0"],aqaba:["#0A5C9A","#27C0D8"]};
-const PICO={citadel:"landmark",theatre:"landmark",jerash:"landmark",ajloun:"landmark",umqais:"landmark",madaba:"landmark",nebo:"map",baptism:"pin",deadsea:"sun",mujib:"route",karak:"landmark",dana:"route",petra:"landmark",rum:"sun",aqaba:"globe"};
+const PCOL={citadel:["#0B3B66","#1769AA"],theatre:["#1B4F8A","#3B82C4"],jerash:["#0F5E73","#2AA0B3"],ajloun:["#0E6B5E","#2AB09A"],umqais:["#20508F","#5A8FD0"],madaba:["#3A3F9E","#6B74DD"],nebo:["#2B4A86","#6F93D2"],baptism:["#0B6B8F","#3CB6D6"],deadsea:["#0A4F7A","#2FA4C9"],mujib:["#135E86","#3AA8B8"],karak:["#2A3F7C","#5F78C2"],dana:["#0F6A55","#34B08C"],petra:["#2E2A8A","#7A6FE0"],rum:["#4B2E95","#9A7BE0"],aqaba:["#0A5C9A","#27C0D8"],azraq:["#17618A","#49A6C8"],ummaljimal:["#555B65","#89939D"]};
+const PICO={citadel:"landmark",theatre:"landmark",jerash:"landmark",ajloun:"landmark",umqais:"landmark",madaba:"landmark",nebo:"map",baptism:"pin",deadsea:"sun",mujib:"route",karak:"landmark",dana:"route",petra:"landmark",rum:"sun",aqaba:"globe",azraq:"landmark",ummaljimal:"landmark"};
 const FCOL={restaurant:["#0B3B66","#2A86D0"],cafe:["#0E6B7A","#2BB3C0"],sweets:["#3A3F9E","#7A83E8"],street:["#0F5E73","#3DB5A6"]};
 const FICO={restaurant:"food",cafe:"coin",sweets:"heart",street:"food"};
 function waves(){return `<svg class="wv" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 34c40-22 80-22 120-4s90 18 180-10v40H0Z" fill="rgba(255,255,255,.18)"/><path d="M0 46c50-18 100-14 150 0s100 10 150-8v22H0Z" fill="rgba(255,255,255,.28)"/></svg>`}
@@ -570,23 +697,24 @@ function vHome(){
  <div class="field"><label>${L("Style","النمط")}</label><select id="tbStyle"><option value="history">${L("History & culture","تاريخ وثقافة")}</option><option value="adventure">${L("Adventure & nature","مغامرة وطبيعة")}</option><option value="relax">${L("Relax & sea","استرخاء وبحر")}</option><option value="food">${L("Food lover","عشّاق الأكل")}</option></select></div></div>
  <button class="btn" style="width:100%;margin-top:.8rem" id="tbGo">${ic("spark",18)} ${L("Create my plan","أنشئ خطتي")}</button></div>
  <div class="sec"><h2>${L("Top destinations","أبرز الوجهات")}</h2><button data-go="explore">${L("See all","عرض الكل")}</button></div>
- <div class="hscroll">${feat.map(p=>`<button class="pc" data-p="${p.id}">${cover("p",p.id,p.jp===true?"Jordan Pass":"",p.photo)}<div class="bd"><h3>${T(p.n)}</h3><p>${regName(p.r)}</p><div class="meta"><span>${ic("clock",13)}${T(PX[p.id].dur)}</span></div></div></button>`).join("")}</div>
+ <div class="hscroll">${feat.map(p=>`<button class="pc" data-p="${p.id}">${cover("p",p.id,p.jp===true?"Jordan Pass":"",p.photo)}<div class="bd"><h3>${T(p.n)}</h3><p>${regName(p.r)}</p><div class="meta"><span>${ic("clock",13)}${T(placeInfo(p.id).dur)}</span></div></div></button>`).join("")}</div>
  <div class="sec"><h2>${L("Eat like a local","كُل مثل أهل البلد")}</h2><button data-go="food">${L("See all","عرض الكل")}</button></div>
  <div class="hscroll">${mans.map(f=>`<button class="pc" data-f="${f.id}">${cover("f",f.id,regName(f.r))}<div class="bd"><h3>${esc(fname(f))}</h3><p>${esc(T(f.k))}</p>${rateHtml(f.id)}</div></button>`).join("")}</div>
  ${tripCard()}
  </div>`}
-function rateHtml(id){const i=INFO[id];return i&&i.rate?`<div class="meta"><span class="rate">${ic("star")}${i.rate[0]}</span><span>${esc(i.rate[1])} · ${esc(i.rate[2])}</span></div>`:""}
+function teamDemoRating(id){let h=0;for(let i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return 4+(h%10)/10}
+function rateHtml(id){const i=INFO[id];return `<div class="meta">${i&&i.rate?`<span class="rate">${ic("star")}${i.rate[0]}</span><span>${esc(i.rate[1])} · ${esc(i.rate[2])}</span>`:""}<span class="badge">YJ demo ★ ${teamDemoRating(id).toFixed(1)}</span></div>`}
 function tripCard(){
  const items=S.trip.map(k=>({k,kind:k[0],id:k.slice(2)}));
  return `<div class="sec"><h2>${L("My trip","رحلتي")}</h2><span style="font-size:.8rem;color:var(--mut);font-weight:700">${S.trip.length} ${L("saved","محفوظ")}</span></div>
  ${items.length?`<div class="list">${items.map(it=>it.kind==="p"?placeRow(place(it.id)):foodRow(food(it.id))).join("")}</div>`:`<div class="empty">${L("Tap the heart on any place or restaurant to build your trip.","اضغط على القلب في أي مكان أو مطعم لتكوّن رحلتك.")}</div>`}`}
-function placeRow(p){if(!p)return"";return `<button class="lc" data-p="${p.id}">${cover("p",p.id,"",p.photo)}<div style="flex:1;min-width:0"><h3>${T(p.n)}</h3><p>${regName(p.r)}</p><div class="meta"><span>${ic("clock",13)}${T(PX[p.id].dur)}</span>${p.jp===true?`<span class="badge b">Jordan Pass</span>`:""}</div></div><span style="align-self:center;color:var(--mut)">${ic("chev",18)}</span></button>`}
+function placeRow(p){if(!p)return"";return `<button class="lc" data-p="${p.id}">${cover("p",p.id,"",p.photo)}<div style="flex:1;min-width:0"><h3>${T(p.n)}</h3><p>${regName(p.r)}</p><div class="meta"><span>${ic("clock",13)}${T(placeInfo(p.id).dur)}</span>${p.jp===true?`<span class="badge b">Jordan Pass</span>`:""}</div></div><span style="align-self:center;color:var(--mut)">${ic("chev",18)}</span></button>`}
 function foodRow(f){if(!f)return"";return `<button class="lc" data-f="${f.id}">${cover("f",f.id)}<div style="flex:1;min-width:0"><h3>${esc(fname(f))}</h3><p>${esc(T(f.k))}</p><div class="meta">${INFO[f.id]&&INFO[f.id].rate?`<span class="rate">${ic("star")}${INFO[f.id].rate[0]}</span>`:""}<span class="badge">${regName(f.r)}</span></div></div></button>`}
 
 /* map */
 function proj(ll){return [(ll[1]-34.9)*81,(33.45-ll[0])*95]}
 function vExplore(){
- const list=PLACES.filter(p=>S.reg==="all"||p.r===S.reg);
+ const list=PLACES.filter(p=>S.reg==="all"||govForRecord(p)===S.reg);
  const poly=JORDAN_BORDER.map(c=>proj(c).map(n=>n.toFixed(1)).join(",")).join(" ");
  const pins=PLACES.map(p=>{const [x,y]=proj(p.ll);const on=S.mapSel===p.id;return `<g class="pin ${on?"on":""}" data-p="${p.id}" tabindex="0"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle class="d" cx="${x}" cy="${y}" r="${on?9:6}" fill="${on?"#4B55C9":"#1769AA"}" stroke="#fff" stroke-width="2.5"/>${on?`<text x="${x+11}" y="${y+4}">${esc(T(p.n))}</text>`:""}</g>`}).join("");
  const ap=Object.entries(AIRPORTS).map(([k,a])=>{const [x,y]=proj(a.ll);return `<g><rect x="${x-8}" y="${y-8}" width="16" height="16" rx="5" fill="#0B3B66"/><g transform="translate(${x-6},${y-6}) scale(.5)" stroke="#fff" fill="none" stroke-width="2.4">${P.plane}</g><text x="${x+12}" y="${y+4}" style="font:800 9px var(--fe);fill:#0B3B66">${a.code}</text></g>`}).join("");
@@ -594,17 +722,19 @@ function vExplore(){
  <div class="mapbox"><svg viewBox="0 0 365 420"><defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#B8D6E8" stroke-width=".5"/></pattern></defs><rect width="365" height="420" fill="url(#g)"/><polygon points="${poly}" fill="#F7FBFE" stroke="#1769AA" stroke-width="1.6" stroke-linejoin="round"/>${ap}${pins}</svg></div>
  <p class="note">${L("Tap a pin to see details. Airports marked with the plane.","اضغط على أي دبوس لعرض التفاصيل. المطارات بعلامة الطائرة.")}</p>
  <div class="sec"><h2>${L("Destinations","الوجهات")}</h2></div>
- <div class="chips"><button class="chip ${S.reg==="all"?"on":""}" data-reg="all">${L("All","الكل")}</button>${REGIONS.map(r=>`<button class="chip ${S.reg===r.id?"on":""}" data-reg="${r.id}">${T(r)}</button>`).join("")}</div>
+ <div class="sec"><h2>${L("Explore by governorate","استكشف حسب المحافظة")}</h2></div>
+ <div class="govgrid">${GOVERNORATES.map(g=>`<button class="govcard ${S.reg===g.id?"on":""}" data-reg="${g.id}"><span>${T(g)}</span><small>${PLACES.filter(p=>govForRecord(p)===g.id).length} ${L("places","أماكن")}</small></button>`).join("")}</div>
+ <div class="chips"><button class="chip ${S.reg==="all"?"on":""}" data-reg="all">${L("All places","كل الأماكن")}</button></div>
  <div class="list" style="margin-top:.5rem">${list.map(placeRow).join("")}</div></div>`}
 function vFood(){
  const types=[["all",L("All","الكل")],["restaurant",L("Restaurants","مطاعم")],["cafe",L("Cafés","مقاهي")],["sweets",L("Sweets","حلويات")],["street",L("Street food","أكل شعبي")]];
  const q=S.fq.toLowerCase();
- const list=FOOD.filter(f=>(S.freg==="all"||f.r===S.freg)&&(S.ftype==="all"||f.t===S.ftype)&&(!q||(f.name+" "+T(f.k)+" "+(f.tg||[]).join(" ")).toLowerCase().includes(q)));
+ const list=FOOD.filter(f=>(S.freg==="all"||govForRecord(f)===S.freg)&&(S.ftype==="all"||f.t===S.ftype)&&(!q||(f.name+" "+T(f.k)+" "+(f.tg||[]).join(" ")).toLowerCase().includes(q)));
  return `<div class="fade"><div class="sec"><h2>${L("Authentic dining","المطاعم والمقاهي")}</h2><span style="font-size:.78rem;color:var(--mut);font-weight:700">${list.length}/${FOOD.length}</span></div>
  <div class="field"><input id="fq" value="${esc(S.fq)}" placeholder="${L("Search mansaf, falafel, kunafa…","ابحث: منسف، فلافل، كنافة…")}"></div>
- <div class="chips" style="margin-top:.6rem"><button class="chip ${S.freg==="all"?"on":""}" data-freg="all">${L("All regions","كل المناطق")}</button>${REGIONS.map(r=>`<button class="chip ${S.freg===r.id?"on":""}" data-freg="${r.id}">${T(r)}</button>`).join("")}</div>
+ <div class="chips" style="margin-top:.6rem"><button class="chip ${S.freg==="all"?"on":""}" data-freg="all">${L("All governorates","كل المحافظات")}</button>${GOVERNORATES.map(g=>`<button class="chip ${S.freg===g.id?"on":""}" data-freg="${g.id}">${T(g)}</button>`).join("")}</div>
  <div class="chips">${types.map(([k,l])=>`<button class="chip ${S.ftype===k?"on":""}" data-ft="${k}">${l}</button>`).join("")}</div>
- <p class="note" style="margin:.2rem 0 .8rem">${L("Ratings and prices come from traveller reviews and guide sites, not from the venues.","التقييمات والأسعار من مراجعات المسافرين ومواقع الأدلة وليست من المطاعم.")}</p>
+ <p class="note" style="margin:.2rem 0 .8rem">${L("Menu highlights and price notes are sourced where available; indicative ranges are clearly labelled, not venue-confirmed.","الأسعار وتفاصيل المنيو تُعرض عند التحقق منها؛ تقييمات الفريق النموذجية بيانات تجريبية.")}</p>
  <div class="list">${list.length?list.map(foodRow).join(""):`<div class="empty">${L("No matches. Try another word.","لا نتائج. جرّب كلمة أخرى.")}</div>`}</div></div>`}
 
 /* more */
@@ -653,7 +783,7 @@ function mCheck(){const n=CHECK.filter((c,i)=>S.chk[i]).length;return `<div clas
 /* ===== sheet ===== */
 function openSheet(kind,id,keep){
  S.sel={kind,id};let h="";
- if(kind==="p"){const p=place(id),x=PX[id],k="p:"+id;
+ if(kind==="p"){const p=place(id),x=placeInfo(id),k="p:"+id;
   h=`${cover("p",id,p.jp===true?"Jordan Pass":"",p.photo)}<div class="sb"><h2>${T(p.n)}</h2><div class="sub">${regName(p.r)}</div><p>${T(p.d)}</p>
   <div class="facts"><div class="fact"><small>${ic("sun",13)}${L("Best time","أفضل وقت")}</small><b>${T(x.best)}</b></div><div class="fact"><small>${ic("clock",13)}${L("Time needed","المدة")}</small><b>${T(x.dur)}</b></div><div class="fact" style="grid-column:1/-1"><small>${ic("ticket",13)}${L("Entry","الدخول")}</small><b>${T(x.fee)}</b></div></div>
   <h4 style="font-weight:800;margin:.4rem 0">${L("Highlights","أبرز ما فيها")}</h4><ul class="hl">${x.hl.map(t=>`<li>${T(t)}</li>`).join("")}</ul>
@@ -664,8 +794,10 @@ function openSheet(kind,id,keep){
   h=`${cover("f",id,regName(f.r))}<div class="sb"><h2>${esc(fname(f))}</h2><div class="sub">${T(f.addr)}</div>
   <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem">${i.rate?`<span class="rate">${ic("star")}${i.rate[0]} · ${esc(i.rate[1])} ${esc(i.rate[2])}</span>`:""}${i.badge?`<span class="badge v">${T(i.badge)}</span>`:""}<span class="badge">${(f.tg||[]).slice(0,3).map(esc).join(" · ")}</span></div>
   <p>${T(f.k)}</p><div class="facts">${i.hours?`<div class="fact"><small>${ic("clock",13)}${L("Hours","الدوام")}</small><b>${T(i.hours)}</b></div>`:""}${i.price?`<div class="fact" style="${i.hours?"":"grid-column:1/-1"}"><small>${ic("coin",13)}${L("Price","السعر")}</small><b style="font-size:.82rem">${T(i.price)}</b></div>`:""}</div>
-  ${i.menu?`<h4 style="font-weight:800;margin:.4rem 0">${L("Menu highlights","أبرز الأطباق")}</h4><ul class="hl">${i.menu.map(m=>{const s=m[0].split("|").map(z=>z.trim());return `<li>${esc(S.lang==="ar"?(s[1]||s[0]):s[0])}</li>`}).join("")}</ul>`:`<div class="tipbox">${L("Open Maps to see the menu, prices and recent reviews.","افتح الخرائط لعرض المنيو والأسعار وآخر التقييمات.")}</div>`}
-  <p class="note">${L("Ratings and prices come from traveller reviews and guide sites, not from the venue.","التقييمات والأسعار من مراجعات المسافرين ومواقع الأدلة وليست من المطعم.")}</p></div>
+  ${i.menu?`<h4 style="font-weight:800;margin:.4rem 0">${L("Menu highlights","أبرز الأطباق")}</h4><ul class="hl">${i.menu.map(m=>{const s=m[0].split("|").map(z=>z.trim());return `<li>${esc(S.lang==="ar"?(s[1]||s[0]):s[0])}${m[1]?` <b class="menu-price">${esc(m[1])}</b>`:""}</li>`}).join("")}</ul>`:`<div class="tipbox">${L("A full venue menu is not verified yet. Use the map link to check the restaurant's current menu.","المنيو الكامل للمطعم غير موثّق حالياً. استخدم رابط الخريطة للتحقق من قائمته الحالية.")}</div>`}
+  <div class="tipbox demo-menu"><b>${L("Indicative Jordan price guide (not this restaurant's confirmed prices)","دليل أسعار استرشادي في الأردن (ليس أسعاراً مؤكدة لهذا المطعم)")}</b><ul class="hl"><li>${L("Breakfast / sandwich: about JD 1–4","فطور / ساندويش: نحو 1–4 دنانير")}</li><li>${L("Main dish: about JD 5–12","طبق رئيسي: نحو 5–12 ديناراً")}</li><li>${L("Dessert or hot drink: about JD 1–4","حلو أو مشروب ساخن: نحو 1–4 دنانير")}</li></ul><small>${L("Illustrative budget ranges only. Confirm the current menu and taxes directly with the venue.","نطاقات ميزانية توضيحية فقط. أكّد المنيو والضرائب الحالية مباشرة مع المطعم.")}</small></div>
+  <div class="team-demo"><b>${L("Yalla Jordan team demo score","تقييم تجريبي من فريق Yalla Jordan")}</b><strong>★ ${teamDemoRating(id).toFixed(1)} / 5</strong><small>${L("Demo placeholder — not based on an actual team visit.","بيانات تجريبية — لا تمثل زيارة فعلية من الفريق.")}</small></div>
+  ${i.source?`<p class="note"><a href="${esc(i.source)}" target="_blank" rel="noopener">${L("Review/menu listing source","مصدر معلومات المطعم")}</a></p>`:""}<p class="note">${L("Public review figures are shown only when a source is identified. Team scores are fictional demo data. Restaurant prices and menus can change.","تُعرض أرقام التقييمات العامة فقط عند تحديد مصدرها. تقييم الفريق تجريبي، وقد تتغير الأسعار والمنيو.")}</p></div>
   <div class="actions"><button class="btn o sm" data-trip="${k}" style="flex:none">${ic("heart",18)} ${inTrip(k)?L("Saved","محفوظ"):L("Save","احفظ")}</button><button class="btn" data-askabout="${esc(fname(f))}">${ic("spark",18)} ${L("Ask AI","اسأل الذكاء")}</button><a class="btn o sm" target="_blank" rel="noopener" href="${mapsQ(f.q)}" style="flex:none">${ic("pin",18)}</a></div>`}
  $("sheet").innerHTML=`<span class="grab"></span><button class="closeb" id="sx" aria-label="close">${ic("x",18)}</button>`+h;
  $("sheet").classList.add("on");$("sbg").classList.add("on");if(!keep)$("sheet").scrollTop=0;
@@ -696,14 +828,20 @@ function bind(){const v=$("view");
 }
 
 /* ===== speech ===== */
-function speakText(t,lang){try{if(!window.speechSynthesis)return toast(L("Speech not supported here","الصوت غير مدعوم هنا"));speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang||(S.lang==="ar"?"ar-SA":"en-US");u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function speakText(t,lang,done){try{if(!window.speechSynthesis){if(done)done();return toast(L("Speech not supported here","الصوت غير مدعوم هنا"))}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang||(S.lang==="ar"?"ar-SA":"en-US");u.rate=.96;u.onend=()=>{if(done)done()};u.onerror=()=>{if(done)done()};speechSynthesis.speak(u)}catch(e){if(done)done()}}
+
+let VOICE_REC=null,VOICE_ACTIVE=false,VOICE_RESTART=null;
+function voiceSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition)}
+function stopVoiceConversation(){VOICE_ACTIVE=false;S.voiceMode=false;clearTimeout(VOICE_RESTART);if(VOICE_REC){try{VOICE_REC.onend=null;VOICE_REC.stop()}catch(e){}VOICE_REC=null}if(window.speechSynthesis)speechSynthesis.cancel();renderChatHead();toast(L("Voice conversation stopped","تم إيقاف المحادثة الصوتية"))}
+function startVoiceConversation(){if(!voiceSupported()||!window.speechSynthesis){toast(L("Hands-free voice is supported in Chrome or Edge. You can still use the mic button.","المحادثة الصوتية المستمرة مدعومة على Chrome أو Edge. يمكنك استخدام زر الميكروفون أيضاً."));return}VOICE_ACTIVE=true;S.voiceMode=true;S.speak=true;renderChatHead();toast(L("Listening… speak naturally. Tap the mic icon to stop.","بسمعك… احكي بشكل طبيعي. اضغط زر الميكروفون لإيقاف المحادثة."));listenVoiceTurn()}
+function listenVoiceTurn(){if(!VOICE_ACTIVE||S.busy)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;try{VOICE_REC=new SR();VOICE_REC.lang=S.lang==="ar"?"ar-JO":"en-US";VOICE_REC.continuous=false;VOICE_REC.interimResults=false;VOICE_REC.maxAlternatives=1;let submitted=false;VOICE_REC.onresult=e=>{if(submitted)return;submitted=true;const spoken=e.results?.[0]?.[0]?.transcript||"";if(spoken.trim())ask(spoken)};VOICE_REC.onerror=()=>{if(VOICE_ACTIVE)VOICE_RESTART=setTimeout(listenVoiceTurn,900)};VOICE_REC.onend=()=>{if(VOICE_ACTIVE&&!submitted&&!S.busy)VOICE_RESTART=setTimeout(listenVoiceTurn,500)};VOICE_REC.start()}catch(e){if(VOICE_ACTIVE)VOICE_RESTART=setTimeout(listenVoiceTurn,1200)}}
 
 /* ===== chat / AI ===== */
 let SAMPLE=undefined,DICT=null;
 async function getSample(){if(SAMPLE!==undefined)return SAMPLE;try{SAMPLE=(window.claude&&await claude.use("sample"))||null}catch(e){SAMPLE=null}return SAMPLE}
 async function getDict(){try{DICT=(window.claude&&await claude.use("dictation"))||null}catch(e){DICT=null}}
-const CAT=()=>"PLACES:\n"+PLACES.map(p=>`${p.id}=${p.n.en} (${p.r})`).join("; ")+"\nFOOD:\n"+FOOD.map(f=>`${f.id}=${f.name.split("|")[0].trim()} (${f.r},${f.t})`).join("; ");
-function SYS(){return `You are "Yalla Jordan Guide", a warm, knowledgeable voice-style travel assistant inside a Jordan tourism app. Reply in ${S.lang==="ar"?"simple clear Arabic (Jordanian-friendly, no heavy formal style)":"friendly clear English"}. Keep answers short and easy on a phone: usually under 110 words, plain sentences, at most a short list. Be specific: give practical details like duration, best time, rough costs in JD, and what to eat nearby. When unsure of a price, hours or a rule, say so and suggest checking the official source. Never invent facts.
+const CAT=()=>"GOVERNORATES:\n"+GOVERNORATES.map(g=>`${g.en}/${g.ar}`).join("; ")+"\nPLACES:\n"+PLACES.map(p=>`${p.id}=${p.n.en} (${govForRecord(p)})`).join("; ")+"\nFOOD:\n"+FOOD.map(f=>`${f.id}=${f.name.split("|")[0].trim()} (${govForRecord(f)},${f.t})`).join("; ");
+function SYS(){return `You are "Yalla Jordan Guide", a warm, knowledgeable voice-style travel assistant inside a Jordan tourism app. Reply in ${S.lang==="ar"?"simple clear Arabic (Jordanian-friendly, no heavy formal style)":"friendly clear English"}. Keep answers short and easy on a phone: usually under 110 words, plain sentences, at most a short list. Be specific: give practical details like duration, best time, rough costs in JD, and what to eat nearby. When unsure of a price, hours or a rule, say so and suggest checking the official source. Never invent facts. Treat teamDemoRating as clearly labelled demo-only, never as a real review. Do not claim a full menu when only highlights are supplied. Never turn broad price guidance into a restaurant-specific price.
 The traveller lands at ${AIRPORTS[S.air].code}. Known facts: Jordan Pass JD 70/75/80 (Petra 1/2/3 days), 40+ sites, JD 40 visa fee waived with 3+ nights; Petra JD 50/55/60 for overnight visitors; Wadi Rum JD 5; Jerash JD 10; emergency 911.
 Use the tools to show app cards: show_places for sights, show_food for restaurants/cafes/sweets, build_plan for itineraries (use ids from the catalog only). After using tools, still write a short spoken-style answer.
 End every answer with one line exactly like: FOLLOWUPS: question one | question two | question three (short, in the same language).
@@ -724,9 +862,10 @@ function renderChat(){const log=$("clog");
  log.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>openSheet("p",b.dataset.p));
  log.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>openSheet("f",b.dataset.f));
  log.querySelectorAll("[data-saveplan]").forEach(b=>b.onclick=()=>{const m=S.chat[+b.dataset.saveplan];(m.plan.days||[]).forEach(d=>(d.ids||[]).forEach(id=>{const k=place(id)?"p:"+id:food(id)?"f:"+id:null;if(k&&!inTrip(k))S.trip.push(k)}));saveTrip();toast(L("Saved to your trip","تم الحفظ في رحلتك"));render()})}
-function renderChatHead(){$("chead").innerHTML=`<button class="ibtn" id="cb" aria-label="back">${ic("back",18)}</button><div class="av">${ic("spark",22)}</div><div style="flex:1"><b>${L("Yalla Jordan Guide","مرشد يلا جوردن")}</b><small><i></i>${SAMPLE?L("AI connected","الذكاء متصل"):L("Offline guide","مرشد محلي")}</small></div><button class="ibtn ${S.web?"on":""}" id="cw" title="web">${ic("globe",18)}</button><button class="ibtn ${S.speak?"on":""}" id="cs" title="voice">${ic("vol",18)}</button>`;
+function renderChatHead(){$("chead").innerHTML=`<button class="ibtn" id="cb" aria-label="back">${ic("back",18)}</button><div class="av">${ic("spark",22)}</div><div style="flex:1"><b>${L("Yalla Jordan Guide","مرشد يلا جوردن")}</b><small><i></i>${SAMPLE?L("AI connected","الذكاء متصل"):L("Offline guide","مرشد محلي")}</small></div><button class="ibtn ${S.web?"on":""}" id="cw" title="web">${ic("globe",18)}</button><button class="ibtn ${S.speak?"on":""}" id="cs" title="voice replies">${ic("vol",18)}</button><button class="ibtn ${S.voiceMode?"on":""}" id="cv" title="hands-free voice conversation">${ic("mic",18)}</button>`;
  $("cb").onclick=closeChat;$("cw").onclick=async()=>{const s=await getSample();let ok=false;try{ok=s&&(await s.limits()).webSearch}catch(e){}if(!ok)return toast(L("Web search is not available here","البحث في الويب غير متاح هنا"));S.web=!S.web;toast(S.web?L("Web search on","البحث في الويب مفعّل"):L("Web search off","البحث في الويب متوقف"));renderChatHead()};
- $("cs").onclick=()=>{S.speak=!S.speak;if(!S.speak&&window.speechSynthesis)speechSynthesis.cancel();toast(S.speak?L("Voice replies on","الرد الصوتي مفعّل"):L("Voice replies off","الرد الصوتي متوقف"));renderChatHead()}}
+ $("cs").onclick=()=>{S.speak=!S.speak;if(!S.speak&&window.speechSynthesis)speechSynthesis.cancel();toast(S.speak?L("Voice replies on","الرد الصوتي مفعّل"):L("Voice replies off","الرد الصوتي متوقف"));renderChatHead()};
+ $("cv").onclick=()=>{if(S.voiceMode)stopVoiceConversation();else startVoiceConversation()}}
 function suggestions(){return S.lang==="ar"?["خطة 3 أيام","أفضل منسف","كيف أصل البتراء؟","هل جوردن باس يستاهل؟","وين أسبح؟","شو ألبس؟"]:["Plan 3 days","Best mansaf","How do I get to Petra?","Is Jordan Pass worth it?","Where can I swim?","What to wear?"]}
 async function openChat(prefill){
  $("chat").classList.add("on");renderChatHead();
@@ -735,7 +874,7 @@ async function openChat(prefill){
  $("sugg").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>ask(b.dataset.q));
  getSample().then(()=>renderChatHead());getDict().then(()=>{$("mic").style.display=(DICT||window.SpeechRecognition||window.webkitSpeechRecognition)?"":"none"});
  if(typeof prefill==="string"&&prefill)ask(prefill);else setTimeout(()=>$("ci").focus(),350)}
-function closeChat(){$("chat").classList.remove("on");if(window.speechSynthesis)speechSynthesis.cancel()}
+function closeChat(){$("chat").classList.remove("on");if(VOICE_ACTIVE)stopVoiceConversation();if(window.speechSynthesis)speechSynthesis.cancel()}
 async function ask(text){
  text=(text||"").trim();if(!text||S.busy)return;$("ci").value="";S.chat.forEach(m=>{if(m.fu)m.fu=[]});
  addMsg({role:"u",text});const m={role:"b",text:"",typing:true,places:[],foods:[]};addMsg(m);S.busy=true;renderChat();
@@ -744,8 +883,9 @@ async function ask(text){
   const context={
    app:"Yalla Jordan",
    places:PLACES.map(p=>({id:p.id,name:p.n,region:p.r,description:p.d,tip:p.tip})),
-   restaurants:FOOD.map(f=>({id:f.id,name:f.name,region:f.r,type:f.t,description:f.k,address:f.addr,tags:f.tg||[]})),
-   regions:typeof REGIONS!=="undefined"?REGIONS:[]
+   restaurants:FOOD.map(f=>{const i=INFO[f.id]||{};return {id:f.id,name:f.name,governorate:govForRecord(f),type:f.t,description:f.k,address:f.addr,tags:f.tg||[],menu:i.menu||[],priceNote:i.price||null,hours:i.hours||null,publicRating:i.rate||null,teamRating:teamDemoRating(f.id),teamRatingIsDemo:true}}),
+   regions:GOVERNORATES,
+   dataPolicy:"Team ratings are fictional demo placeholders, not real visits or reviews. Menu highlights are not complete menus. Prices are estimates only where explicitly marked; do not present missing prices as known."
   };
   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,history,context})});
   const data=await response.json().catch(()=>({}));
@@ -756,11 +896,11 @@ async function ask(text){
   const l=localAnswer(text);m.text=l.text;m.places=l.places;m.foods=l.foods;m.plan=l.plan;m.fu=l.fu;
   if(!m.text)m.text=L("Yalla AI is temporarily unavailable. Please try again shortly.","مساعد يلا مش متاح حالياً. جرّب مرة ثانية بعد شوي.");
  }
- m.typing=false;S.busy=false;renderChat();if(S.speak)speakText(m.text)
+ m.typing=false;S.busy=false;renderChat();if(S.speak)speakText(m.text,undefined,()=>{if(VOICE_ACTIVE)VOICE_RESTART=setTimeout(listenVoiceTurn,350)})
 }
 /* offline fallback: rule-based guide (used when the AI service is unavailable) */
 let _dflt=0;
-const ALIAS={citadel:["citadel","amman citadel","القلعة","جبل القلعة","hercules"],theatre:["roman theatre","theater","theatre","المدرج"],jerash:["jerash","جرش"],ajloun:["ajloun","عجلون"],umqais:["umm qais","um qais","ام قيس","أم قيس"],madaba:["madaba","مادبا","mosaic","فسيفساء"],nebo:["nebo","نيبو","جبل نبو"],baptism:["baptism","bethany","المغطس","المغطس"],deadsea:["dead sea","البحر الميت","float","اطفو"],mujib:["mujib","موجب","wadi mujib"],karak:["karak","kerak","الكرك"],dana:["dana","دانا"],petra:["petra","batra","بترا","البتراء","treasury","الخزنة","monastery"],rum:["wadi rum","rum","وادي رم","رم","desert","صحراء","bedouin","بدو"],aqaba:["aqaba","العقبة","red sea","البحر الاحمر","البحر الأحمر","diving","snorkel","غوص"]};
+const ALIAS={azraq:["azraq","الأزرق","قصر الأزرق"],ummaljimal:["umm al-jimal","umm al jimal","ام الجمال","أم الجمال"],citadel:["citadel","amman citadel","القلعة","جبل القلعة","hercules"],theatre:["roman theatre","theater","theatre","المدرج"],jerash:["jerash","جرش"],ajloun:["ajloun","عجلون"],umqais:["umm qais","um qais","ام قيس","أم قيس"],madaba:["madaba","مادبا","mosaic","فسيفساء"],nebo:["nebo","نيبو","جبل نبو"],baptism:["baptism","bethany","المغطس","المغطس"],deadsea:["dead sea","البحر الميت","float","اطفو"],mujib:["mujib","موجب","wadi mujib"],karak:["karak","kerak","الكرك"],dana:["dana","دانا"],petra:["petra","batra","بترا","البتراء","treasury","الخزنة","monastery"],rum:["wadi rum","rum","وادي رم","رم","desert","صحراء","bedouin","بدو"],aqaba:["aqaba","العقبة","red sea","البحر الاحمر","البحر الأحمر","diving","snorkel","غوص"]};
 function localAnswer(q){const s=(q||"").toLowerCase();const out={text:"",places:[],foods:[],fu:[],plan:null};
  const hit=(...w)=>w.some(x=>/^[a-z]+$/.test(x)&&x.length<=5?new RegExp("\\b"+x+"s?\\b").test(s):s.includes(x));const ar=S.lang==="ar";
  const reg=REGIONS.find(r=>hit(r.en.toLowerCase().split(" ")[0],r.ar.split(" ")[0]));
@@ -795,7 +935,7 @@ function localAnswer(q){const s=(q||"").toLowerCase();const out={text:"",places:
  return out}
 /* mic */
 let REC=null;
-function bindMic(){$("mic").onclick=async()=>{const b=$("mic");
+function bindMic(){$("mic").onclick=async()=>{if(VOICE_ACTIVE){stopVoiceConversation();return}const b=$("mic");
  if(DICT){if(b.classList.contains("rec")){try{await DICT.stop()}catch(e){}return}
   DICT.onFinal(({text})=>{$("ci").value=(($("ci").value+" ")+text).trim()});DICT.onPartial(()=>{});DICT.onState(({state})=>{b.classList.toggle("rec",state==="listening");if(state!=="listening"&&$("ci").value)ask($("ci").value)});
   try{await DICT.start()}catch(e){toast(L("Microphone not allowed","الميكروفون غير مسموح"))}return}
