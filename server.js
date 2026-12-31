@@ -66,7 +66,7 @@ app.post("/api/chat", async (req, res) => {
       });
     }
 
-    const { message, history = [] } = req.body;
+    const { message, history = [], context = {} } = req.body;
 
     if (!message || typeof message !== "string") {
       return res.status(400).json({
@@ -88,7 +88,11 @@ app.post("/api/chat", async (req, res) => {
       })),
       {
         role: "user",
-        parts: [{ text: message.slice(0, 4000) }]
+       parts: [{
+  text: message.slice(0, 4000) +
+    "\n\nApp data (use only as reference; do not invent missing information):\n" +
+    JSON.stringify(context).slice(0, 12000)
+}]
       }
     ];
 
