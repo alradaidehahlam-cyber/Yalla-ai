@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Yalla Jordan — eSIM &amp; Internet Comparison Guide for Jordan</title>
+  <meta name="description" content="Free bilingual (English &amp; Arabic) guide comparing eSIM and mobile data plans for tourists visiting Jordan by data size, validity, JD/USD pricing, coverage, and device support. Zero in-site payments." />
+  <meta name="keywords" content="Jordan eSIM, Yalla Jordan, Jordan mobile data, Petra eSIM, Amman SIM card, Queen Alia Airport SIM, Wadi Rum internet, شرائح نت الأردن, باقات إنترنت الأردن" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Yalla Jordan — eSIM &amp; Internet Comparison Guide for Jordan" />
+  <meta property="og:description" content="Compare Jordan eSIM &amp; data plans transparently before you fly. Side-by-side comparison, trip data estimator, device checker, and JD/USD prices." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ar_JO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Yalla Jordan — eSIM &amp; Internet Comparison Guide" />
+  <meta name="twitter:description" content="Free independent guide comparing Jordan eSIM plans with zero in-site payments." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+:root{
+  --bg:#F2F8FC; --surface:#FFFFFF; --surface-soft:#E9F3FA; --line:#D6E6F2; --line-strong:#B7D2E6;
+  --fg:#0B2540; --mut:#4F677D;
+  --g:#1769AA; --g-dark:#0F4F85; --g-soft:#E3F0FB; --g-border:#A9CDEA;
+  --r:#4B55C9; --r-soft:#ECEEFC; --r-border:#C3C8F2;
+  --k:#0B2540; --k-soft:#133A5E; --on:#FFFFFF; --chip:#FFFFFF;
+  --aqua:#22A6B3; --aqua-soft:#DDF4F6;
+  --amber-bg:#E8F4FB; --amber-fg:#0F4F85; --amber-bd:#A9CDEA;
+  --shadow-sm:0 2px 10px rgba(11,37,64,.05); --shadow:0 10px 30px rgba(11,37,64,.08); --shadow-lg:0 24px 60px rgba(11,37,64,.22);
+  --font-en:"Plus Jakarta Sans","Cairo",system-ui,sans-serif; --font-ar:"Cairo",system-ui,sans-serif;
+  --radius:18px; color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#06182B; --surface:#0C2540; --surface-soft:#10304F; --line:#1A3E60; --line-strong:#2A5883;
+  --fg:#EAF4FC; --mut:#9DB6CC; --g:#5AA9E6; --g-dark:#8CC4F0; --g-soft:#10304F; --g-border:#2A5883;
+  --r:#9BA4FF; --r-soft:#1B2756; --r-border:#37479A; --k:#EAF4FC; --k-soft:#CFE3F4; --on:#06182B; --chip:#0C2540;
+  --aqua:#4CC9D6; --aqua-soft:#0F3A47; --amber-bg:#10304F; --amber-fg:#CFE3F4; --amber-bd:#2A5883;
+  --shadow-sm:0 2px 10px rgba(0,0,0,.25); --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-en);line-height:1.6;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:var(--font-ar)}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--g)}
+.container{width:min(1160px,92%);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1.2rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--fg);margin-inline-end:auto}
+.logo svg{width:42px;height:42px;flex:none}
+.logo span{font-weight:800;font-size:1.28rem;line-height:1;display:flex;flex-direction:column}
+.logo small{font-size:.62rem;letter-spacing:.34em;font-weight:700;color:var(--g);margin-top:4px}
+.nav-links{display:flex;gap:.3rem}
+.nav-links a{padding:.5rem .85rem;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:600;font-size:.92rem;transition:.2s}
+.nav-links a:hover{background:var(--g-soft);color:var(--g)}
+.hdr-btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:.5rem 1rem;font:600 .9rem var(--font-ar);cursor:pointer;transition:.2s}
+.hdr-btn:hover{border-color:var(--g);color:var(--g)}
+.icon-btn{width:40px;height:40px;padding:0;display:grid;place-items:center}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;padding:.8rem 1.4rem;font:700 .95rem inherit;font-family:inherit;border:1.5px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-sm{padding:.5rem 1rem;font-size:.85rem}
+.btn-dark,.btn-green{background:linear-gradient(135deg,#2A86D0,#1769AA);color:#fff;box-shadow:0 8px 20px rgba(23,105,170,.28)}
+.btn-dark:hover,.btn-green:hover{box-shadow:0 10px 26px rgba(23,105,170,.38)}
+:root[data-theme="dark"] .btn-dark,:root[data-theme="dark"] .btn-green{color:#06182B;background:linear-gradient(135deg,#8CC4F0,#5AA9E6)}
+.btn-outline{background:var(--surface);border-color:var(--line-strong);color:var(--fg)}
+.btn-outline:hover{border-color:var(--g);color:var(--g)}
+
+/* hero */
+.hero-wrap{padding:2.2rem 0 1rem}
+.hero{position:relative;overflow:hidden;border-radius:32px;background:linear-gradient(135deg,#0B3B66 0%,#1769AA 55%,#22A6B3 120%);color:#fff;padding:clamp(2rem,5vw,4rem)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.14);pointer-events:none}
+.hero::before{width:620px;height:620px;right:-180px;top:-200px;box-shadow:0 0 0 70px rgba(255,255,255,.04),0 0 0 140px rgba(255,255,255,.03)}
+.hero::after{width:360px;height:360px;left:-120px;bottom:-190px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
+.hero-in h1{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;margin:.9rem 0 1rem}
+.hero-badge{display:inline-flex;padding:.4rem .9rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-weight:600;font-size:.82rem}
+.hero-sub{color:#D6E9F8;font-size:1.08rem;max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0}
+.hero .btn-dark{background:#fff;color:#0F4F85;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.hero .btn-outline{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.hero .btn-outline:hover{background:rgba(255,255,255,.12);color:#fff}
+.trust-strip{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;font-size:.9rem;color:#E4F1FB}
+.trust-item{display:inline-flex;align-items:center;gap:.4rem}
+.trust-item svg{width:16px;height:16px;color:#7FE0E8}
+.demo-banner{display:flex;gap:.6rem;align-items:flex-start;margin-top:1.4rem;padding:.8rem 1rem;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:.82rem;color:#E4F1FB}
+.demo-banner svg{width:18px;height:18px;flex:none;margin-top:2px}
+.hero-art{position:relative;display:flex;justify-content:center}
+.phone{width:250px;border-radius:36px;background:#06182B;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(3deg)}
+.phone-in{border-radius:28px;background:linear-gradient(180deg,#F2F8FC,#DCEEFA);padding:1.1rem 1rem 1.2rem;color:#0B2540;min-height:430px;display:flex;flex-direction:column;gap:.8rem}
+.ph-top{display:flex;justify-content:space-between;font-size:.7rem;font-weight:700;color:#4F677D}
+.ph-card{background:#fff;border-radius:18px;padding:.9rem;box-shadow:0 6px 16px rgba(11,37,64,.08)}
+.ph-card small{color:#4F677D;font-size:.68rem;font-weight:600}
+.ring{display:grid;place-items:center;margin:.4rem 0}
+.ring svg{width:120px;height:120px}
+.ring-val{position:absolute;text-align:center;font-weight:800;font-size:1.35rem;line-height:1}
+.ring-val small{display:block;font-weight:600;margin-top:3px}
+.ring-wrap{position:relative;display:grid;place-items:center}
+.ph-row{display:flex;gap:.4rem;flex-wrap:wrap}
+.ph-chip{padding:.25rem .6rem;border-radius:999px;background:#E3F0FB;color:#0F4F85;font-size:.68rem;font-weight:700}
+.ph-chip.a{background:#DDF4F6;color:#0E6E78}
+.ph-btn{margin-top:auto;text-align:center;padding:.7rem;border-radius:14px;background:linear-gradient(135deg,#2A86D0,#1769AA);color:#fff;font-weight:700;font-size:.8rem}
+.float-tag{position:absolute;background:#fff;color:#0B2540;border-radius:14px;padding:.55rem .8rem;font-weight:700;font-size:.78rem;box-shadow:0 14px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:.4rem}
+.float-tag i{width:9px;height:9px;border-radius:50%;background:#22A6B3;display:block}
+.ft1{left:-70px;top:34px}.ft2{right:-10px;bottom:70px}
+
+/* sections */
+.block{padding:3.2rem 0}
+.sec-head{margin-bottom:1.8rem;max-width:46rem}
+.sec-head h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800}
+.sec-head p{color:var(--mut);margin-top:.6rem}
+.sec-head h2::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--g),var(--aqua));margin-bottom:.9rem}
+.field{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.field label{font-size:.78rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:.7rem .9rem;width:100%;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px var(--g-soft)}
+textarea{min-height:100px;resize:vertical}
+
+.estimator-card{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-sm);margin-bottom:1.2rem}
+.est-title{font-weight:700;margin-bottom:.9rem}
+.est-controls{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.est-result{display:flex;flex-direction:column;justify-content:center;gap:.7rem;background:linear-gradient(135deg,var(--g-soft),var(--aqua-soft));border-radius:16px;padding:1.2rem}
+.est-rec-lbl{color:var(--mut);font-size:.85rem;font-weight:600}
+.est-rec-val{font-size:2rem;font-weight:800;color:var(--g)}
+.tools-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow-sm);margin-bottom:1.5rem}
+.filters-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:.9rem;align-items:end}
+.curr-seg{display:flex;background:var(--surface-soft);border-radius:999px;padding:4px}
+.curr-seg button{border:0;background:transparent;color:var(--mut);padding:.5rem 1rem;border-radius:999px;font:700 .85rem inherit;font-family:inherit;cursor:pointer}
+.curr-seg button[aria-pressed="true"]{background:var(--g);color:#fff}
+:root[data-theme="dark"] .curr-seg button[aria-pressed="true"]{color:#06182B}
+.chips-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;margin-top:1.1rem;align-items:center}
+.chips-meta{display:flex;align-items:center;gap:.8rem;color:var(--mut);font-size:.88rem;font-weight:600}
+.chip,.chip-mini{border:1.5px solid var(--line);background:var(--chip);color:var(--fg);border-radius:999px;padding:.45rem .95rem;font:600 .85rem inherit;font-family:inherit;cursor:pointer;transition:.2s}
+.chip:hover,.chip-mini:hover{border-color:var(--g);color:var(--g)}
+.chip[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#06182B}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.2rem}
+.card{display:flex;flex-direction:column;gap:.9rem;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card.selected{border-color:var(--g);box-shadow:0 0 0 4px var(--g-soft)}
+.card-top{display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start}
+.card h3{font-size:1.12rem;font-weight:800}
+.prov-label{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
+.badge{padding:.28rem .7rem;border-radius:999px;font-size:.72rem;font-weight:800;white-space:nowrap}
+.badge.green{background:#C9EEF2;color:#0B5F69}
+:root[data-theme="dark"] .badge.green{color:#7FE0E8}
+.badge.red{background:#DDE0FA;color:#3640A8}
+.badge.sample{background:var(--surface-soft);color:var(--mut);border:1px dashed var(--line-strong)}
+.gb-row{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.gb{font-size:2.2rem;font-weight:800;color:var(--g);line-height:1}
+.validity-pill{padding:.25rem .7rem;border-radius:999px;background:var(--g-soft);color:var(--g-dark);font-size:.78rem;font-weight:700}
+:root[data-theme="dark"] .validity-pill{color:var(--g)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{padding:.25rem .65rem;border-radius:8px;background:var(--surface-soft);color:var(--fg);font-size:.76rem;font-weight:600}
+.tag.no{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line-strong)}
+.card-note{font-size:.86rem;color:var(--mut)}
+.price-block{display:flex;justify-content:space-between;align-items:flex-end;padding-top:.9rem;border-top:1px dashed var(--line-strong)}
+.price-main{font-size:1.6rem;font-weight:800}
+.price-sub{font-size:.82rem;color:var(--mut)}
+.price-unit{font-size:.8rem;font-weight:700;color:var(--g);background:var(--g-soft);padding:.25rem .6rem;border-radius:8px}
+.card-meta{display:flex;justify-content:space-between;gap:.5rem;align-items:center;font-size:.76rem;color:var(--mut)}
+.card-actions{display:flex;gap:.6rem;margin-top:auto}
+.card-actions .btn{flex:1}
+.empty-state{grid-column:1/-1;text-align:center;padding:2.5rem;color:var(--mut);background:var(--surface);border:1.5px dashed var(--line-strong);border-radius:var(--radius)}
+
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem;counter-reset:s}
+.step-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.3rem;box-shadow:var(--shadow-sm)}
+.step-num{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#2A86D0,#22A6B3);color:#fff;font-weight:800;margin-bottom:.9rem}
+.step-card p{color:var(--fg);font-weight:500}
+
+.checker-card{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-sm)}
+.checker-row{display:flex;gap:.6rem}
+.quick-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+.checker-result{padding:1rem 1.1rem;border-radius:14px;background:var(--surface-soft);color:var(--mut);font-weight:600}
+.checker-result.ok{background:var(--aqua-soft);color:#0E6E78}
+.checker-result.warn{background:var(--r-soft);color:var(--r)}
+:root[data-theme="dark"] .checker-result.ok{color:#7FE0E8}
+.checker-guide{background:var(--surface-soft);border-radius:16px;padding:1.2rem;font-size:.9rem;color:var(--fg)}
+.checker-guide ul,.checker-guide ol{margin:.4rem 0;padding-inline-start:1.2rem}
+
+.app-band{margin:2rem 0;padding:3.5rem 0;background:linear-gradient(135deg,#0B3B66,#1769AA 60%,#22A6B3 130%);color:#fff;position:relative;overflow:hidden}
+.app-band::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1.5px solid rgba(255,255,255,.14);right:-160px;top:-220px;box-shadow:0 0 0 60px rgba(255,255,255,.04)}
+.app-band-inner{position:relative}
+.app-head{display:flex;gap:1.1rem;align-items:center;margin-bottom:1.8rem}
+.app-head svg{width:64px;height:64px;flex:none}
+.app-head h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800}
+.app-head p{color:#D6E9F8;margin-top:.4rem}
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.mod-card{display:flex;gap:1rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:1.1rem;backdrop-filter:blur(6px)}
+.mod-card h3{font-size:1rem;font-weight:700}
+.mod-card p{font-size:.86rem;color:#D6E9F8;margin-top:.2rem}
+.mod-ico{width:42px;height:42px;flex:none;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;color:#fff}
+.mod-ico svg{width:22px;height:22px}
+.future-note{margin-top:1rem;color:#D6E9F8;font-size:.85rem}
+.store-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.app-band .btn-green{background:#fff;color:#0F4F85;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.app-band .btn-outline{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+
+.faq-list{display:grid;gap:.8rem;max-width:52rem}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 1.2rem}
+.faq-item summary{cursor:pointer;padding:1.05rem 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq-item summary::after{content:"+";color:var(--g);font-size:1.4rem;line-height:1}
+.faq-item[open] summary::after{content:"–"}
+.faq-body{padding:0 0 1.1rem;color:var(--mut)}
+
+.site-footer{background:#071E36;color:#C5D9EA;margin-top:3rem;padding:3rem 0 1.5rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer p{font-size:.88rem;margin-bottom:.5rem}
+.site-footer a{color:#7FD0F0}
+.site-footer .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);font-size:.8rem;color:#8FB1CB}
+
+.compare-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--line-strong);box-shadow:0 -10px 30px rgba(11,37,64,.12);transform:translateY(110%);transition:.3s;padding:.8rem 0}
+.compare-bar.open{transform:none}
+.compare-bar-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.compare-chips{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.c-chip{padding:.3rem .75rem;border-radius:999px;background:var(--g-soft);color:var(--g-dark);font-size:.8rem;font-weight:700}
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(6,24,43,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--surface);border-radius:24px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:1.6rem;box-shadow:var(--shadow-lg)}
+.modal.wide{width:min(900px,100%)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.modal-head h3{font-size:1.3rem;font-weight:800}
+.x-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface-soft);color:var(--fg);font-size:1.3rem;cursor:pointer}
+.modal-logo-wrap svg{width:54px;height:54px;margin-bottom:.8rem}
+.summary-box{background:var(--surface-soft);border-radius:16px;padding:1rem;margin-bottom:1rem}
+.summary-row{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;font-size:.92rem;border-bottom:1px dashed var(--line-strong)}
+.summary-row:last-child{border:0}
+.modal-note{font-size:.82rem;color:var(--mut);margin-bottom:1rem}
+.modal-hr{border:0;border-top:1px solid var(--line);margin:1.2rem 0}
+.invite-mini h4{margin-bottom:.5rem}
+.invite-mini ul{padding-inline-start:1.2rem;color:var(--mut);font-size:.9rem}
+.table-scroll{overflow:auto}
+.cmp-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.cmp-table th,.cmp-table td{padding:.7rem .8rem;border-bottom:1px solid var(--line);text-align:start}
+.cmp-table th{background:var(--surface-soft);font-weight:700}
+.cookie-banner{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,160%);z-index:80;width:min(680px,94%);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--k);color:var(--on);padding:.9rem 1.1rem;border-radius:18px;box-shadow:var(--shadow-lg);font-size:.85rem;transition:.4s}
+.cookie-banner.show{transform:translate(-50%,0)}
+.cookie-banner.lifted{bottom:5.5rem}
+.cookie-banner .btn-outline{background:transparent;color:var(--on);border-color:currentColor}
+.cookie-banner .btn-green{background:var(--on);color:var(--k);box-shadow:none}
+.toast{position:fixed;left:50%;top:1rem;transform:translate(-50%,-200%);z-index:200;background:var(--k);color:var(--on);padding:.7rem 1.2rem;border-radius:999px;font-weight:600;box-shadow:var(--shadow-lg);transition:.35s}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero-grid,.estimator-card,.checker-card{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .filters-row{grid-template-columns:1fr 1fr}
+  .filters-row .field:first-child{grid-column:1/-1}
+}
+@media(max-width:560px){.est-controls{grid-template-columns:1fr}.checker-row{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+
+</head>
+<body>
+
+  <!-- Reusable SVG Jordanian Shemagh Pin Logo Sprite (used in Header, App Band & Modal) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+    <defs>
+      <linearGradient id="yjg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A86D0"/><stop offset="1" stop-color="#0B3B66"/></linearGradient>
+      <symbol id="yj-pin" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="18" fill="url(#yjg)"/>
+        <path d="M32 9.5c-9 0-15.5 6.6-15.5 14.8 0 10.8 15.5 26.2 15.5 26.2S47.5 35.100 47.500 24.300C47.500 16.100 41 9.500 32 9.500Z" fill="#fff"/>
+        <path d="M25.800 34V24.600a6.200 6.200 0 0 1 12.400 0V34Z" fill="#1769AA"/>
+        <path d="M29.200 34v-9a2.800 2.800 0 0 1 5.600 0v9Z" fill="#fff"/>
+        <path d="M17 54.500c9-4.200 21-4.200 30 0" fill="none" stroke="#7FE0E8" stroke-width="3.200" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container bar">
+      <a href="#top" class="logo" aria-label="Yalla Jordan Home">
+        <svg aria-hidden="true"><use href="#yj-pin"></use></svg>
+        <span>Yalla<small>JORDAN</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#plans" data-i="navPlans">Plans</a>
+        <a href="#estimator" data-i="navEst">Data Finder</a>
+        <a href="#checker" data-i="navCheck">Device Check</a>
+        <a href="#app-invite" data-i="navApp">Full App</a>
+        <a href="#faq" data-i="navFaq">FAQ</a>
+      </nav>
+
+      <button type="button" id="themeBtn" class="hdr-btn icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+        </svg>
+      </button>
+      <button type="button" id="langBtn" class="hdr-btn" aria-label="Switch language">العربية</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Arch Hero with Realistic Woven Shemagh Frame -->
+    <div class="container hero-wrap">
+      <section class="hero">
+        <div class="hero-grid"><div class="hero-in">
+          <span class="hero-badge" data-i="heroBadge">Free Independent Web Guide — No App Download Needed</span>
+          <h1 data-i="h1">Stay online from the moment you land in Jordan</h1>
+          <p class="hero-sub" data-i="sub">Compare eSIM and mobile data plans for visitors in one place. Transparent JD &amp; USD pricing, coverage notes, and zero payments taken on this site.</p>
+
+          <div class="hero-actions">
+            <a href="#plans" class="btn btn-dark" data-i="ctaBrowse">Browse &amp; Compare Plans</a>
+            <a href="#checker" class="btn btn-outline" data-i="ctaCheck">Does My Phone Support eSIM?</a>
+          </div>
+
+          <div class="trust-strip">
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i="trust1">100% free for visitors</span>
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i="trust2">Zero in-site payments</span>
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i="trust3">Last-verified date on every plan</span>
+            </span>
+          </div>
+
+          <div class="demo-banner" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span data-i="demo">Demo data: plans below are illustrative examples aligned with the feasibility report. Edit names, prices, dates, and affiliate links inside the PLANS array before launch.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true" dir="ltr">
+          <div class="phone"><div class="phone-in">
+            <div class="ph-top"><span>9:41</span><span>5G</span></div>
+            <div class="ph-card"><small>Yalla Jordan eSIM</small>
+              <div class="ring"><div class="ring-wrap">
+                <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#E3F0FB" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1769AA" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="75" transform="rotate(-90 60 60)"/></svg>
+                <div class="ring-val">7.6 GB<small>of 10 GB</small></div></div></div>
+              <div class="ph-row"><span class="ph-chip">Amman</span><span class="ph-chip a">Petra</span><span class="ph-chip">Wadi Rum</span></div>
+            </div>
+            <div class="ph-card"><small>Valid for</small><div style="font-weight:800;font-size:1.1rem">12 days left</div></div>
+            <div class="ph-btn">Top up plan</div>
+          </div></div>
+          <div class="float-tag ft1"><i></i>Connected in Jordan</div>
+          <div class="float-tag ft2"><i></i>Zero in-site payments</div>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <!-- Plans, Estimator & Filters -->
+    <section id="plans" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i="plansTitle">Compare eSIM &amp; Data Plans</h2>
+          <p data-i="plansSub">Every plan shows both USD and Jordanian Dinars (0.71 JD/USD reference rate) plus price per GB. Final prices are always set by the provider.</p>
+        </div>
+
+        <!-- Quick Trip Data Estimator -->
+        <div id="estimator" class="estimator-card" role="region" aria-label="Trip Data Estimator">
+          <div>
+            <p class="est-title" data-i="estTitle">Quick Trip Data Estimator — How many GB do you need in Jordan?</p>
+            <div class="est-controls">
+              <div class="field">
+                <label for="estDays" data-i="estDaysLbl">Trip Length</label>
+                <select id="estDays">
+                  <option value="7" data-i="estD7">1 – 7 days</option>
+                  <option value="15" selected data-i="estD15">8 – 15 days</option>
+                  <option value="30" data-i="estD30">16 – 30 days</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="estUsage" data-i="estUsageLbl">Usage Style</label>
+                <select id="estUsage">
+                  <option value="light" data-i="estLight">Light (maps &amp; messaging)</option>
+                  <option value="moderate" selected data-i="estMod">Moderate (social &amp; navigation)</option>
+                  <option value="heavy" data-i="estHeavy">Heavy (video &amp; hotspot)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="est-result">
+            <div>
+              <div class="est-rec-lbl" data-i="estRecLbl">Recommended data for your trip:</div>
+              <div id="estRecVal" class="est-rec-val num">10–15 GB</div>
+            </div>
+            <button type="button" id="estApplyBtn" class="btn btn-green" data-i="estApply">Apply to Plans</button>
+          </div>
+        </div>
+
+        <!-- Search, Dropdown Filters, Currency Toggle & Continuous Size Chips -->
+        <div class="tools-box" role="region" aria-label="Filter and sort plans">
+          <div class="filters-row">
+            <div class="field">
+              <label for="searchInput" data-i="searchLbl">Search</label>
+              <input type="search" id="searchInput" data-i-ph="searchPh" placeholder="Plan, provider, or city (Petra, Amman, Wadi Rum...)" />
+            </div>
+            <div class="field">
+              <label for="daysFilter" data-i="daysLbl">Validity</label>
+              <select id="daysFilter">
+                <option value="all" data-i="daysAll">Any duration</option>
+                <option value="7" data-i="days7">Up to 7 days</option>
+                <option value="15" data-i="days15">8 – 15 days</option>
+                <option value="30" data-i="days30">16 – 30 days</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="featureFilter" data-i="featLbl">Extra Feature</label>
+              <select id="featureFilter">
+                <option value="all" data-i="featAll">All features</option>
+                <option value="hotspot" data-i="featHot">Hotspot allowed</option>
+                <option value="calls" data-i="featCalls">Local calls / number</option>
+                <option value="5g" data-i="feat5g">5G support</option>
+                <option value="reg" data-i="featReg">Jordan + nearby</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sortSelect" data-i="sortLbl">Sort By</label>
+              <select id="sortSelect">
+                <option value="price-asc" data-i="sortPAsc">Lowest price</option>
+                <option value="price-desc" data-i="sortPDesc">Highest price</option>
+                <option value="data-desc" data-i="sortData">Most data</option>
+                <option value="days-desc" data-i="sortDays">Longest validity</option>
+                <option value="value" data-i="sortVal">Best price / GB</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i="currLbl">Currency</label>
+              <div class="curr-seg" role="group" aria-label="Primary currency">
+                <button type="button" data-curr="USD" aria-pressed="true">USD</button>
+                <button type="button" data-curr="JD" aria-pressed="false">JD</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chips-bar">
+            <div id="sizeChips" style="display:flex; flex-wrap:wrap; gap:0.45rem;"></div>
+            <div class="chips-meta">
+              <span id="resultsCount" aria-live="polite"></span>
+              <button type="button" id="resetBtn" class="btn btn-outline btn-sm" data-i="reset">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plans Grid -->
+        <div id="grid" class="grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- How an eSIM Works -->
+    <section id="how" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i="howTitle">How an eSIM works</h2>
+        </div>
+        <div id="stepsGrid" class="steps-grid"></div>
+      </div>
+    </section>
+
+    <!-- Quick Device Compatibility Checker -->
+    <section id="checker" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i="compatTitle">Quick Check: Does Your Phone Support eSIM?</h2>
+          <p data-i="compatSub">Type your phone model or tap a popular example below — remember your phone must also be carrier-unlocked.</p>
+        </div>
+
+        <div class="checker-card">
+          <div>
+            <div class="checker-row">
+              <label for="deviceInput" class="sr-only" data-i="compatTitle">Phone model</label>
+              <input type="text" id="deviceInput" data-i-ph="compatPh" placeholder="e.g., iPhone 15, Galaxy S24, or Pixel 8" />
+              <button type="button" id="checkDeviceBtn" class="btn btn-dark" data-i="compatBtn">Check</button>
+            </div>
+            <div class="quick-chips" aria-label="Popular devices">
+              <button type="button" class="chip-mini" data-device="iPhone 16">iPhone 16</button>
+              <button type="button" class="chip-mini" data-device="iPhone 13">iPhone 13</button>
+              <button type="button" class="chip-mini" data-device="Galaxy S24">Galaxy S24</button>
+              <button type="button" class="chip-mini" data-device="Galaxy S22">Galaxy S22</button>
+              <button type="button" class="chip-mini" data-device="Pixel 8">Pixel 8</button>
+              <button type="button" class="chip-mini" data-device="iPhone 8">iPhone 8</button>
+            </div>
+            <div id="checkerResult" class="checker-result" data-i="compatHint">Enter your model above or verify directly in your device settings.</div>
+          </div>
+
+          <div class="checker-guide" data-i-html="compatGuide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unlock the Rest of Jordan (All 6 App Modules) -->
+    <section id="app-invite" class="app-band">
+      <div class="container app-band-inner">
+        <div class="app-head">
+          <svg aria-hidden="true"><use href="#yj-pin"></use></svg>
+          <div>
+            <h2 data-i="modTitle">Got your data? Unlock the rest of Jordan in the app</h2>
+            <p data-i="modSub">This eSIM website is the free entry point. Download Yalla Jordan to access all six modules in one place — no in-app bookings or payments.</p>
+          </div>
+        </div>
+
+        <div id="modulesGrid" class="modules-grid"></div>
+        <div class="future-note" data-i="futureNote"></div>
+
+        <div class="store-row">
+          <a id="openAppBtn" class="btn btn-green" href="https://claude.ai/artifact/VkPW9jtpFUgQmZfjc9J1db" target="_blank" rel="noopener" data-i="openApp">Open the web app →</a>
+          <button type="button" class="btn btn-outline" data-store="App Store" data-i="appStoreBtn">App Store — coming soon</button>
+          <button type="button" class="btn btn-outline" data-store="Google Play" data-i="playStoreBtn">Google Play — coming soon</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i="faqTitle">Frequently Asked Questions</h2>
+        </div>
+        <div id="faqList" class="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Realistic Woven Shemagh Footer Border & Knotted Cotton Fringe -->
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 data-i="footBrand">Yalla Jordan | eSIM</h3>
+          <p data-i="footDesc">A free independent guide for visitors to Jordan pairing transparent eSIM comparisons with the full Yalla Jordan travel app.</p>
+        </div>
+        <div>
+          <h3 data-i="footDiscTitle">Transparency &amp; Privacy</h3>
+          <p data-i="footAff">Some links earn us a small affiliate commission that keeps this guide free, at no extra cost to you.</p>
+          <p data-i="footLaw">Data collection is minimized and consent-based, aligned with Jordan’s Personal Data Protection Law No. 24 of 2023 and GDPR principles.</p>
+        </div>
+        <div>
+          <h3 data-i="footContactTitle">Complaints &amp; Corrections</h3>
+          <p data-i="footContact">Spotted an outdated price or issue? Target response within 48 hours:</p>
+          <p><a id="supportEmail" href="mailto:support@example.com">support@example.com</a></p>
+          <button type="button" id="footerReportBtn" class="btn btn-outline btn-sm" data-i="reportBtn">Report price or issue</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i="footCopy">© 2026 Yalla Jordan — PDDE370</span>
+        <span data-i="footNote">Prices and coverage notes are illustrative sample data and may change at the provider.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Comparison Bar -->
+  <div id="compareBar" class="compare-bar" role="region" aria-label="Selected plans to compare">
+    <div class="container compare-bar-inner">
+      <div class="compare-chips">
+        <strong id="compareBarText"></strong>
+        <div id="compareChips" class="compare-chips"></div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" id="compareNowBtn" class="btn btn-green btn-sm" data-i="cmpNow">Compare Now</button>
+        <button type="button" id="compareClearBtn" class="btn btn-outline btn-sm" data-i="cmpClear">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1: Confirm Selected Plan + Affiliate Disclosure + App Invite (reusing SVG #yj-pin logo) -->
+  <div id="planModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="planModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="planModalTitle" data-i="planModalTitle">Great choice!</h3>
+        <button type="button" class="x-btn" data-close="planModal" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-logo-wrap">
+        <svg aria-hidden="true"><use href="#yj-pin"></use></svg>
+      </div>
+
+      <div id="planSummary" class="summary-box"></div>
+      <div class="modal-note" data-i="planDisc"></div>
+
+      <a id="partnerGoBtn" href="#" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-green" style="width:100%;" data-i="continuePartner">Continue to Provider</a>
+
+      <hr class="modal-hr" />
+
+      <div class="invite-mini">
+        <h4 data-i="inviteTitle">Next step: get the Yalla Jordan app free</h4>
+        <ul id="inviteList"></ul>
+        <div class="store-row">
+          <button type="button" class="btn btn-dark btn-sm" data-store="App Store" data-i="appStoreBtn">App Store — coming soon</button>
+          <button type="button" class="btn btn-outline btn-sm" data-store="Google Play" data-i="playStoreBtn">Google Play — coming soon</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Side-by-Side Comparison -->
+  <div id="compareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3 id="compareModalTitle" data-i="cmpModalTitle">Side-by-Side Plan Comparison</h3>
+        <button type="button" class="x-btn" data-close="compareModal" aria-label="Close">×</button>
+      </div>
+      <div id="compareTableWrap" class="table-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Report Outdated Price / Complaint -->
+  <div id="reportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="reportModalTitle" data-i="repTitle">Report Outdated Price or Issue</h3>
+        <button type="button" class="x-btn" data-close="reportModal" aria-label="Close">×</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--mut); margin-top:0;" data-i="repSub"></p>
+      <form id="reportForm" style="display:grid; gap:0.8rem;">
+        <div class="field">
+          <label for="reportPlan" data-i="repPlanLbl">Plan</label>
+          <select id="reportPlan"></select>
+        </div>
+        <div class="field">
+          <label for="reportType" data-i="repTypeLbl">Issue Type</label>
+          <select id="reportType">
+            <option value="price" data-i="repOptPrice">Price changed at provider</option>
+            <option value="coverage" data-i="repOptCov">Coverage correction</option>
+            <option value="link" data-i="repOptLink">Broken partner link</option>
+            <option value="other" data-i="repOptOther">Other question or complaint</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reportMsg" data-i="repMsgLbl">Details</label>
+          <textarea id="reportMsg" required data-i-ph="repMsgPh" placeholder="Enter the updated price or describe the issue..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-green" data-i="repSubmit">Submit Report</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Privacy Consent Banner -->
+  <div id="cookieBanner" class="cookie-banner" role="region" aria-label="Privacy consent">
+    <span data-i="cookieText">We store only your language and theme preference locally (aligned with Jordan Law No. 24/2023 &amp; GDPR). Accept?</span>
+    <div style="display:flex; gap:0.45rem;">
+      <button type="button" id="cookieAccept" class="btn btn-green btn-sm" data-i="cookieYes">Accept</button>
+      <button type="button" id="cookieDecline" class="btn btn-outline btn-sm" data-i="cookieNo">Decline</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1) CONFIG — Edit exchange rate & real support email before launch
+       ===================================================================== */
+    const CONFIG = {
+      jdPerUsd: 0.71,
+      supportEmail: "support@example.com"
+    };
+
+    /* =====================================================================
+       2) PLANS — Unified illustrative dataset covering every filter & scenario
+          Replace names, prices, dates & affiliate URLs directly here.
+       ===================================================================== */
+    const PLANS = [
+      {
+        id: "yj-1",
+        provider: { en: "Provider B", ar: "المزوّد ب" },
+        name: { en: "Weekend Pass 2GB", ar: "باقة نهاية أسبوع 2 جيجا" },
+        gb: 2, unlimited: false, days: 5, jd: 3.50,
+        network: "4G LTE", hotspot: true, calls: false, region: "jo",
+        badge: { en: "Lowest Price", ar: "الأرخص", cls: "" },
+        coverage: { en: "Amman, Madaba, Dead Sea — ideal for quick stops.", ar: "عمّان ومادبا والبحر الميت — مناسبة للرحلات القصيرة." },
+        activation: { en: "Instant QR ready to install before boarding.", ar: "رمز QR فوري للتثبيت قبل الصعود للطائرة." },
+        verified: { en: "Dec 2026 (Sample)", ar: "ديسمبر 2026 (تجريبي)" },
+        url: "https://example.com/?ref=yallajordan-yj-1"
+      },
+      {
+        id: "yj-2",
+        provider: { en: "Provider A", ar: "المزوّد أ" },
+        name: { en: "Short Trip 3GB", ar: "زيارة قصيرة 3 جيجا" },
+        gb: 3, unlimited: false, days: 7, jd: 4.90,
+        network: "4G LTE", hotspot: true, calls: false, region: "jo",
+        badge: { en: "Short Trip", ar: "رحلة قصيرة", cls: "" },
+        coverage: { en: "Amman, Jerash, Madaba, Dead Sea & Petra main sites.", ar: "عمّان وجرش ومادبا والبحر الميت ومناطق البتراء الرئيسية." },
+        activation: { en: "Instant email QR code (data only).", ar: "رمز QR عبر البريد الإلكتروني (بيانات فقط)." },
+        verified: { en: "Dec 2026 (Sample)", ar: "ديسمبر 2026 (تجريبي)" },
+        url: "https://example.com/?ref=yallajordan-yj-2"
+      },
+      {
+        id: "yj-3",
+        provider: { en: "Provider A", ar: "المزوّد أ" },
+        name: { en: "Budget 5GB", ar: "اقتصادية 5 جيجا" },
+        gb: 5, unlimited: false, days: 15, jd: 6.40,
+        network: "4G LTE", hotspot: false, calls: false, region: "jo",
+        badge: { en: "Budget", ar: "اقتصادية", cls: "" },
+        coverage: { en: "Great for maps & messaging in Amman, Jerash & Madaba.", ar: "مناسبة للخرائط والمراسلة في عمّان وجرش ومادبا." },
+        activation: { en: "Starts when connecting to a Jordanian network.", ar: "يبدأ احتساب المدة عند الاتصال بالشبكة داخل الأردن." },
+        verified: { en: "Dec 2026 (Sample)", ar: "ديسمبر 2026 (تجريبي)" },
+        url: "https://example.com/?ref=yallajordan-yj-3"
+      },
+      {
+        id: "yj-4",
+        provider: { en: "Provider B", ar: "المزوّد ب" },
+        name: { en: "Explorer 10GB", ar: "المستكشف 10 جيجا" },
+        gb: 10, unlimited: false, days: 15, jd: 10.50,
+        network: "4G / 5G", hotspot: true, calls: false, region: "reg",
+        badge: { en: "Balanced", ar: "الأكثر توازناً", cls: "green" },
+        coverage: { en: "Amman, Dead Sea, Petra & Aqaba (weaker deep in Wadi Rum).", ar: "عمّان والبحر الميت والبتراء والعقبة (إشارة أضعف بعمق وادي رم)." },
+        activation: { en: "QR or partner-app install prior to departure.", ar: "تثبيت عبر رمز QR أو تطبيق الشريك قبل السفر." },
+        verified: { en: "Dec 2026 (Sample)", ar: "ديسمبر 2026 (تجريبي)" },
+        url: "https://example.com/?ref=yallajordan-yj-4"
+      },
+      {
+        id: "yj-5",
+        provider: { en: "Provider C", ar: "المزوّد ج" },
+        name: { en: "Data + Calls 15GB", ar: "بيانات ومكالمات 15 جيجا" },
+        gb: 15, unlimited: false, days: 30, jd: 14.20,
+        network: "4G / 5G", hotspot: true, calls: true, region: "jo",
+        badge: { en: "Local Number", ar: "رقم محلي", cls: "green" },
+        coverage: { en: "Major cities & highways; intermittent deep in Wadi Rum.", ar: "المدن الرئيسية والطرق السريعة؛ تغطية متقطعة بعمق وادي رم." },
+        activation: { en: "Passport verification may apply per partner rules.", ar: "قد يُطلب إثبات جواز السفر حسب سياسة الشريك." },
+        verified: { en: "Dec 2026 (Sample)", ar: "ديسمبر 2026 (تجريبي)" },
+        url: "https://example.com/?ref=yallajordan-yj-5"
+      },
+      {
+        id: "yj-6",
+        provider: { en: "Provider D", ar: "المزوّد د" },
+        name: { en: "Extended Stay 20GB", ar: "إقامة ممتدة 20 جيجا" },
+        gb: 20, unlimited: false, days: 30, jd: 16.00,
+        network: "4G / 5G", hotspot: true, calls: false, region: "reg",
+        badge: { en: "Regional", ar: "إقليمية", cls: "" },
+        coverage: { en: "Amman, Irbid, Ajloun, Dead Sea, Petra & Aqaba + nearby.", ar: "عمّان وإربد وعجلون والبحر الميت والبتراء والعقبة + دول مجاورة." },
+        activation: { en: "Manual setup or QR code — contract-free.", ar: "إعداد يدوي أو رمز QR بدون عقود." },
+        verified: { en: "Dec 2026 (Sample)", ar: "ديسمبر 2026 (تجريبي)" },
+        url: "https://example.com/?ref=yallajordan-yj-6"
+      },
+      {
+        id: "yj-7",
+        provider: { en: "Provider E", ar: "المزوّد هـ" },
+        name: { en: "Unlimited Data* (7d)", ar: "بيانات غير محدودة* (7 أيام)" },
+        gb: 999, unlimited: true, days: 7, jd: 18.50,
+        network: "4G / 5G", hotspot: false, calls: false, region: "jo",
+        badge: { en: "Fair Use", ar: "استخدام عادل", cls: "red" },
+        coverage: { en: "Main tourist cities (*check provider fair-use policy).", ar: "المدن السياحية الرئيسية (*راجع سياسة الاستخدام العادل)." },
+        activation: { en: "Activated via partner app after checkout.", ar: "التفعيل عبر تطبيق الشريك بعد الشراء." },
+        verified: { en: "Dec 2026 (Sample)", ar: "ديسمبر 2026 (تجريبي)" },
+        url: "https://example.com/?ref=yallajordan-yj-7"
+      },
+      {
+        id: "yj-8",
+        provider: { en: "Provider F", ar: "المزوّد و" },
+        name: { en: "Heavy Data 50GB", ar: "استخدام كثيف 50 جيجا" },
+        gb: 50, unlimited: false, days: 30, jd: 27.70,
+        network: "4G / 5G", hotspot: true, calls: false, region: "jo",
+        badge: { en: "Best / GB", ar: "أفضل سعر/جيجا", cls: "green" },
+        coverage: { en: "Broad coverage across governorates & major highways.", ar: "تغطية واسعة عبر المحافظات والطرق الرئيسية." },
+        activation: { en: "Instant QR code — hotspot tethering included.", ar: "رمز QR فوري مع دعم مشاركة الإنترنت." },
+        verified: { en: "Dec 2026 (Sample)", ar: "ديسمبر 2026 (تجريبي)" },
+        url: "https://example.com/?ref=yallajordan-yj-8"
+      }
+    ];
+
+    /* =====================================================================
+       3) BILINGUAL DICTIONARY (starts in EN / LTR)
+       ===================================================================== */
+    const I18N = {
+      en: {
+        title: "Yalla Jordan — eSIM & Internet Comparison Guide for Jordan",
+        langBtn: "العربية",
+        navPlans: "Plans", navEst: "Data Finder", navCheck: "Device Check", navApp: "Full App", navFaq: "FAQ",
+        heroBadge: "Free Independent Web Guide — No App Download Needed",
+        h1: "Stay online from the moment you land in Jordan",
+        sub: "Compare eSIM and mobile data plans for visitors in one place. Transparent JD & USD pricing, coverage notes, and zero payments taken on this site.",
+        ctaBrowse: "Browse & Compare Plans",
+        ctaCheck: "Does My Phone Support eSIM?",
+        trust1: "100% free for visitors",
+        trust2: "Zero in-site payments",
+        trust3: "Last-verified date on every plan",
+        demo: "Demo data: plans below are illustrative examples aligned with the feasibility report. Edit names, prices, dates, and affiliate links inside the PLANS array before launch.",
+        plansTitle: "Compare eSIM & Data Plans",
+        plansSub: "Every plan shows both USD and Jordanian Dinars (0.71 JD/USD reference rate) plus price per GB. Final prices are always set by the provider.",
+        estTitle: "Quick Trip Data Estimator — How many GB do you need in Jordan?",
+        estDaysLbl: "Trip Length", estD7: "1 – 7 days", estD15: "8 – 15 days", estD30: "16 – 30 days",
+        estUsageLbl: "Usage Style", estLight: "Light (maps & messaging)", estMod: "Moderate (social & navigation)", estHeavy: "Heavy (video & hotspot)",
+        estRecLbl: "Recommended data for your trip:", estApply: "Apply to Plans",
+        estToast: "Applied recommended filters for your trip.",
+        searchLbl: "Search", searchPh: "Plan, provider, or city (Petra, Amman, Wadi Rum...)",
+        daysLbl: "Validity", daysAll: "Any duration", days7: "Up to 7 days", days15: "8 – 15 days", days30: "16 – 30 days",
+        featLbl: "Extra Feature", featAll: "All features", featHot: "Hotspot allowed", featCalls: "Local calls / number", feat5g: "5G support", featReg: "Jordan + nearby",
+        sortLbl: "Sort By", sortPAsc: "Lowest price", sortPDesc: "Highest price", sortData: "Most data", sortDays: "Longest validity", sortVal: "Best price / GB",
+        currLbl: "Currency",
+        szAll: "All", szSmall: "≤ 3 GB", szMid: "4–10 GB", szHigh: "11–19 GB", szMax: "20+ GB",
+        reset: "Reset",
+        count: (n) => `Showing ${n} of ${PLANS.length} plans`,
+        empty: "No plans match your current filters. Try resetting them.",
+        unlimited: "Unlimited", daysUnit: "days",
+        joOnly: "Jordan only", regTag: "Jordan + nearby", hotTag: "Hotspot", noHotTag: "No hotspot", callsTag: "Local calls", dataOnly: "Data only",
+        covLbl: "Coverage:", verLbl: "Verified:", sampleTag: "Sample",
+        fairUse: "Fair-use policy",
+        perGb: (v, c) => `${v} ${c}/GB`,
+        choose: "Choose Plan", cmpAdd: "+ Compare", cmpAdded: "✓ Added",
+        cmpLimit: "You can compare up to 3 plans at a time.",
+        cmpBar: (n) => `${n} selected (max 3):`, cmpNow: "Compare Now", cmpClear: "Clear",
+        howTitle: "How an eSIM works",
+        steps: [
+          "Check that your phone supports eSIM and is carrier-unlocked (most phones from 2019 onward do).",
+          "Compare plans by GB, validity, coverage, and JD/USD pricing, then pick the provider.",
+          "Install the QR code the provider sends you over home or hotel Wi-Fi before flying.",
+          "Turn on the eSIM line and data roaming when you land at Queen Alia International Airport (QAIA)."
+        ],
+        compatTitle: "Quick Check: Does Your Phone Support eSIM?",
+        compatSub: "Type your phone model or tap a popular example below — remember your phone must also be carrier-unlocked.",
+        compatPh: "e.g., iPhone 15, Galaxy S24, or Pixel 8", compatBtn: "Check",
+        compatHint: "Enter your model above or verify directly in your device settings.",
+        compatGuide: "<strong>5-second definitive check:</strong><br />• Dial <code>*#06#</code> — if an <strong>EID</strong> number appears, your phone likely supports eSIM.<br />• Or in Settings: <strong>iPhone:</strong> Cellular → Add eSIM | <strong>Android:</strong> Connections → SIM Manager.<br />• Make sure your phone is carrier-unlocked.",
+        compatOk: "This model generally supports eSIM — ensure it is carrier-unlocked and shows an EID via *#06#.",
+        compatNo: "Many older models do not support eSIM. Double-check via *#06# or pick up a physical SIM at QAIA.",
+        compatUnknown: "Unable to confirm from the model name alone. Dial *#06# and look for an EID number.",
+        modTitle: "Got your data? Unlock the rest of Jordan in the app",
+        modSub: "This eSIM website is the free entry point. Download Yalla Jordan to access all six modules in one place — no in-app bookings or payments.",
+        mods: [
+          ["1. Tourist Places Guide", "~150 sites across governorates with tickets, Jordan Pass info, photos, and practical tips."],
+          ["2. AI Trip Planner", "Day-by-day plans tailored to your budget, style, and days from the verified database only."],
+          ["3. Food & Beverage Guide", "Restaurants, cafes, and street food assessed with fixed criteria, clear price levels, and fair ratings."],
+          ["4. Cars Directory", "Rental & for-sale cars from contracted companies only with transparent price cards and no in-app payment."],
+          ["5. Ride-Hailing Offer (Careem)", "Planned partnership offering a first-ride discount code for visitors arriving via the app."],
+          ["6. Arrival Essentials & Offline Maps", "Airport tips, exchange rates, useful phrases, safety info, and offline map packs."]
+        ],
+        futureNote: "Future Phase: Travel Groups are planned later via licensed tour operators due to licensing and payment requirements.",
+        openApp: "Open the web app →", appStoreBtn: "App Store — coming soon", playStoreBtn: "Google Play — coming soon",
+        storeToast: (s) => `Preview: Yalla Jordan is currently in feasibility/launch stage — coming soon to ${s}.`,
+        faqTitle: "Frequently Asked Questions",
+        faqs: [
+          ["Does this site sell plans or take payments?", "No. Yalla Jordan is a free comparison guide with no payment gateway. Choosing a plan redirects you to the provider via a disclosed affiliate link at no extra cost."],
+          ["Is my phone eSIM compatible?", "Open your settings and look for ‘Add eSIM’ or ‘Cellular plan’, or dial *#06# to check for an EID number. Your phone must also be carrier-unlocked."],
+          ["Can I keep my normal phone number?", "Yes. Your physical SIM stays active for calls and SMS while the eSIM handles mobile data in Jordan."],
+          ["When should I install and activate my eSIM?", "Install it over Wi-Fi before flying, then turn on data roaming for the eSIM line upon landing at Queen Alia International Airport (QAIA)."],
+          ["Do plans cover Petra, Wadi Rum, and the Dead Sea?", "Coverage depends on each provider’s local partner network. Signal can weaken deep inside Wadi Rum desert, so download offline maps in advance."],
+          ["What if a price is outdated or incorrect?", "Prices come from providers and may change without notice. Submit a correction below — our target response time is 48 hours.", true]
+        ],
+        reportBtn: "Report price or issue",
+        footBrand: "Yalla Jordan | eSIM",
+        footDesc: "A free independent guide for visitors to Jordan pairing transparent eSIM comparisons with the full Yalla Jordan travel app.",
+        footDiscTitle: "Transparency & Privacy",
+        footAff: "Some links earn us a small affiliate commission that keeps this guide free, at no extra cost to you.",
+        footLaw: "Data collection is minimized and consent-based, aligned with Jordan’s Personal Data Protection Law No. 24 of 2023 and GDPR principles.",
+        footContactTitle: "Complaints & Corrections",
+        footContact: "Spotted an outdated price or issue? Target response within 48 hours:",
+        footCopy: "© 2026 Yalla Jordan — PDDE370",
+        footNote: "Prices and coverage notes are illustrative sample data and may change at the provider.",
+        planModalTitle: "Great choice!",
+        planDisc: "Affiliate disclosure: no payment is collected on Yalla Jordan. Continuing opens the external provider website (rel=\"sponsored\") under their current prices and terms.",
+        continuePartner: "Continue to",
+        inviteTitle: "Next step: get the Yalla Jordan app free",
+        inviteItems: [
+          "~150 tourist sites with tickets & Jordan Pass",
+          "AI trip planner from verified data only",
+          "Rated food & beverage guide + contracted cars",
+          "Planned Careem first-ride offer & offline maps"
+        ],
+        cmpModalTitle: "Side-by-Side Plan Comparison",
+        aFeat: "Feature", aProv: "Provider", aPlan: "Plan", aData: "Data Size", aVal: "Validity",
+        aPrice: "Price", aPerGb: "Price / GB", aNet: "Network", aReg: "Area", aHot: "Hotspot",
+        aCalls: "Local Calls", aCov: "Coverage", aAct: "Activation", aVer: "Last Verified", aActBtn: "Select",
+        yes: "Yes", no: "No",
+        repTitle: "Report Outdated Price or Issue",
+        repSub: "Client-side demo form (no backend server) illustrating the complaints & corrections channel targeting a 48-hour response.",
+        repPlanLbl: "Plan", repTypeLbl: "Issue Type",
+        repOptPrice: "Price changed at provider", repOptCov: "Coverage correction", repOptLink: "Broken partner link", repOptOther: "Other question or complaint",
+        repMsgLbl: "Details", repMsgPh: "Enter the updated price or describe the issue...", repSubmit: "Submit Report",
+        repToast: "Thank you! Report received (demo) — target response within 48 hours.",
+        cookieText: "We store only your language and theme preference locally (aligned with Jordan Law No. 24/2023 & GDPR). Accept?",
+        cookieYes: "Accept", cookieNo: "Decline"
+      },
+      ar: {
+        title: "يلا الأردن — دليل مقارنة شرائح وباقات eSIM في الأردن",
+        langBtn: "English",
+        navPlans: "الباقات", navEst: "حاسبة البيانات", navCheck: "فحص الجهاز", navApp: "التطبيق", navFaq: "الأسئلة",
+        heroBadge: "دليل ويب مجاني ومستقل — بدون تحميل تطبيق",
+        h1: "ابقَ متصلاً بالإنترنت من لحظة وصولك إلى الأردن",
+        sub: "قارن بين باقات eSIM والإنترنت للزوار في مكان واحد. أسعار واضحة بالدينار والدولار، ملاحظات التغطية، وبدون أي دفع داخل الموقع.",
+        ctaBrowse: "تصفح وقارن الباقات",
+        ctaCheck: "هل هاتفي يدعم eSIM؟",
+        trust1: "مجاني 100% للزوار",
+        trust2: "لا يوجد دفع داخل الموقع",
+        trust3: "تاريخ آخر تحقق واضح لكل باقة",
+        demo: "بيانات تجريبية: الباقات أدناه أمثلة توضيحية متوافقة مع دراسة الجدوى. يمكنكِ استبدال الأسماء والأسعار والتواريخ وروابط الشركاء مباشرة من مصفوفة PLANS قبل الإطلاق.",
+        plansTitle: "مقارنة باقات وشرائح eSIM",
+        plansSub: "تظهر كل باقة بالدينار الأردني وما يعادله بالدولار الأمريكي (سعر مرجعي: 0.71 د.أ/دولار) مع سعر كل GB. السعر النهائي يحدّده المزوّد.",
+        estTitle: "حاسبة بيانات الرحلة السريعة — كم GB تحتاج في الأردن؟",
+        estDaysLbl: "مدة الرحلة", estD7: "1 – 7 أيام", estD15: "8 – 15 يوماً", estD30: "16 – 30 يوماً",
+        estUsageLbl: "نمط الاستخدام", estLight: "خفيف (خرائط ورسائل)", estMod: "متوسط (تواصل وتصفح)", estHeavy: "كثيف (فيديو و Hotspot)",
+        estRecLbl: "الحجم المقترح لرحلتك:", estApply: "طبّق على الباقات",
+        estToast: "تم تطبيق الفلتر المقترح حسب تقدير رحلتك.",
+        searchLbl: "بحث", searchPh: "ابحث بالباقة أو المزوّد أو المدينة (البتراء، عمّان، وادي رم...)",
+        daysLbl: "المدة", daysAll: "كل المدد", days7: "حتى 7 أيام", days15: "8 – 15 يوماً", days30: "16 – 30 يوماً",
+        featLbl: "ميزة إضافية", featAll: "كل الميزات", featHot: "يدعم Hotspot", featCalls: "مكالمات / رقم محلي", feat5g: "يدعم 5G", featReg: "الأردن + دول مجاورة",
+        sortLbl: "الترتيب", sortPAsc: "الأرخص أولاً", sortPDesc: "الأغلى أولاً", sortData: "الأكثر بيانات", sortDays: "الأطول مدة", sortVal: "الأفضل سعراً / GB",
+        currLbl: "العملة",
+        szAll: "الكل", szSmall: "≤ 3 جيجا", szMid: "4–10 جيجا", szHigh: "11–19 جيجا", szMax: "20+ جيجا",
+        reset: "إعادة ضبط",
+        count: (n) => `عرض ${n} من أصل ${PLANS.length} باقات`,
+        empty: "لا توجد باقات مطابقة لخيارات الفلترة الحالية. جرّب إعادة الضبط.",
+        unlimited: "غير محدود", daysUnit: "يوم",
+        joOnly: "الأردن فقط", regTag: "الأردن + دول مجاورة", hotTag: "مشاركة الإنترنت", noHotTag: "بدون Hotspot", callsTag: "مكالمات محلية", dataOnly: "بيانات فقط",
+        covLbl: "التغطية:", verLbl: "آخر تحقق:", sampleTag: "تجريبي",
+        fairUse: "استخدام عادل",
+        perGb: (v, c) => `${v} ${c}/GB`,
+        choose: "اختر الباقة", cmpAdd: "+ قارن", cmpAdded: "✓ بالمقارنة",
+        cmpLimit: "يمكنك مقارنة 3 باقات كحد أقصى في نفس الوقت.",
+        cmpBar: (n) => `المحدد للمقارنة ${n} (حد أقصى 3):`, cmpNow: "قارن الآن", cmpClear: "مسح",
+        howTitle: "كيف يعمل الـ eSIM",
+        steps: [
+          "تأكد أن هاتفك يدعم eSIM وغير مقفل على شبكة (أغلب الهواتف من 2019 فما فوق).",
+          "قارن الباقات حسب البيانات والمدة والتغطية والسعر بالدينار والدولار، ثم اختر المزوّد.",
+          "امسح رمز QR الذي يرسله لك المزوّد عبر Wi-Fi المنزل أو الفندق قبل السفر.",
+          "فعّل شريحة eSIM وتجوال البيانات فور وصولك إلى مطار الملكة علياء الدولي (QAIA)."
+        ],
+        compatTitle: "فحص سريع: هل هاتفك يدعم eSIM؟",
+        compatSub: "اكتب طراز هاتفك أو اضغط أحد الأمثلة الشائعة — تذكّر أن يكون الهاتف مفتوح الشبكة (Unlocked).",
+        compatPh: "مثال: iPhone 15 أو Galaxy S24 أو Pixel 8", compatBtn: "تحقق",
+        compatHint: "أدخل طراز الهاتف أعلاه أو راجع الطريقة المضمونة من إعدادات جهازك.",
+        compatGuide: "<strong>طريقة التأكد المضمونة في 5 ثوانٍ:</strong><br />• اطلب الكود <code>*#06#</code> — إذا ظهر رقم <strong>EID</strong> فهاتفك يدعم eSIM غالباً.<br />• أو من الإعدادات: <strong>iPhone:</strong> الخلوي ← إضافة eSIM | <strong>Android:</strong> الاتصالات ← مدير بطاقة SIM.<br />• تأكد أن الجهاز غير مقفل على شركة اتصالات.",
+        compatOk: "غالباً يدعم هذا الطراز eSIM — تأكد أنه غير مقفل على شبكة وظهور رقم EID عبر *#06#.",
+        compatNo: "العديد من الطرازات القديمة لا تدعم eSIM. تحقق بـ *#06# أو احصل على شريحة فعلية من مطار QAIA.",
+        compatUnknown: "تعذّر الجزم من الاسم فقط. اطلب *#06# وابحث عن رقم EID للتأكد الفوري.",
+        modTitle: "جهّزت الإنترنت؟ اكتشف باقي الأردن في التطبيق",
+        modSub: "موقع eSIM هو نقطة البداية المجانية. حمّل تطبيق Yalla Jordan للوصول إلى الوحدات الست كاملةً في مكان واحد — بدون حجوزات أو مدفوعات داخل التطبيق.",
+        mods: [
+          ["1. دليل الأماكن السياحية", "نحو 150 موقعاً عبر المحافظات مع التذاكر، Jordan Pass، الصور، ونصائح الزيارة العملية."],
+          ["2. مخطط الرحلات الذكي (AI)", "خطة يومية حسب ميزانيتك وأسلوبك وعدد أيامك من قاعدة بيانات موثّقة فقط."],
+          ["3. دليل الطعام والشراب", "مطاعم ومقاهٍ وحلويات بقائمة معايير ثابتة ومستويات أسعار واضحة وتقييمات عادلة."],
+          ["4. دليل السيارات", "تأجير وبيع سيارات من شركات متعاقدة فقط مع بطاقات أسعار شفافة وبدون دفع داخل التطبيق."],
+          ["5. عرض التوصيل (Careem)", "شراكة مخطط لها تمنح الزائر كود خصم لأول رحلة عبر التطبيق."],
+          ["6. أساسيات الوصول والخرائط", "نصائح المطار، أسعار الصرف، عبارات مفيدة، معلومات السلامة، وحزم خرائط دون اتصال."]
+        ],
+        futureNote: "مرحلة مستقبلية: ميزة «مجموعات السفر» مخطط لها لاحقاً عبر مكاتب سياحية مرخصة لمتطلبات الترخيص والدفع.",
+        openApp: "افتح تطبيق الويب ←", appStoreBtn: "App Store — قريباً", playStoreBtn: "Google Play — قريباً",
+        storeToast: (s) => `معاينة: تطبيق Yalla Jordan قيد مرحلة دراسة الجدوى والإطلاق — قريباً على ${s}.`,
+        faqTitle: "الأسئلة الشائعة",
+        faqs: [
+          ["هل يبيع الموقع الباقات أو يستقبل مدفوعات؟", "لا. يلا الأردن دليل مقارنة مجاني بدون بوابة دفع. عند اختيار باقة تنتقل مباشرة للمزوّد عبر رابط شراكة (Affiliate) مفصح عنه دون أي تكلفة إضافية."],
+          ["هل هاتفي يدعم eSIM؟", "افتح إعدادات الهاتف وابحث عن «إضافة eSIM» أو «الخطة الخلوية»، أو اطلب *#06# للتحقق من وجود رقم EID. يجب أن يكون الهاتف مفتوح الشبكة."],
+          ["هل أحتفظ برقمي العادي؟", "نعم. تبقى شريحتك العادية فعّالة للمكالمات والرسائل، وتتولى شريحة eSIM الإنترنت داخل الأردن."],
+          ["متى يفضّل تثبيت وتفعيل الـ eSIM؟", "ثبّتها عبر Wi-Fi قبل السفر، ثم فعّل تجوال البيانات لشريحة eSIM فور هبوطك في مطار الملكة علياء الدولي (QAIA)."],
+          ["هل تغطي الباقات البتراء ووادي رم والبحر الميت؟", "تعتمد التغطية على الشبكة المحلية المرتبطة بالمزوّد. قد تضعف الإشارة داخل عمق صحراء وادي رم، لذا يُنصح بتحميل الخرائط دون اتصال مسبقاً."],
+          ["ماذا أفعل إذا وجدت سعراً قديماً أو مشكلة؟", "الأسعار تأتي من المزوّدين وقد تتغير دون إشعار. يمكنك إرسال بلاغ تصحيح مباشرة، وهدفنا الرد خلال 48 ساعة.", true]
+        ],
+        reportBtn: "الإبلاغ عن سعر أو مشكلة",
+        footBrand: "يلا الأردن | eSIM",
+        footDesc: "دليل مجاني مستقل لزوار الأردن يجمع مقارنة باقات eSIM بشفافية مع تطبيق Yalla Jordan الشامل.",
+        footDiscTitle: "الشفافية والخصوصية",
+        footAff: "تحتوي بعض الروابط على عمولة شراكة (Affiliate) تحافظ على مجانية المنصة دون أي تكلفة إضافية عليك.",
+        footLaw: "نلتزم بتقليل البيانات وأخذ الموافقة بما ينسجم مع قانون حماية البيانات الشخصية الأردني رقم 24 لسنة 2023 وGDPR.",
+        footContactTitle: "الشكاوى والتحديثات",
+        footContact: "لاحظت سعراً قديماً أو مشكلة؟ هدفنا الرد خلال 48 ساعة:",
+        footCopy: "© 2026 Yalla Jordan — PDDE370",
+        footNote: "الأسعار وملاحظات التغطية بيانات تجريبية وتقديرية وقد تتغير لدى المزوّد.",
+        planModalTitle: "اختيار موفّق!",
+        planDisc: "إفصاح الشراكة: لا يتم تحصيل أي مبلغ داخل موقع Yalla Jordan. المتابعة تنقلك إلى موقع المزوّد الخارجي (رابط شراكة) وفق أسعاره وشروطه الحالية.",
+        continuePartner: "المتابعة إلى",
+        inviteTitle: "الخطوة التالية: حمّل تطبيق Yalla Jordan مجاناً",
+        inviteItems: [
+          "نحو 150 موقعاً سياحياً مع التذاكر وJordan Pass",
+          "مخطط رحلات ذكي (AI) من بيانات موثّقة فقط",
+          "دليل طعام ومشروبات مقيّم + سيارات متعاقدة",
+          "عرض Careem مخطط لأول رحلة وخرائط دون اتصال"
+        ],
+        cmpModalTitle: "مقارنة الباقات المختارة",
+        aFeat: "الميزة", aProv: "المزوّد", aPlan: "الباقة", aData: "حجم البيانات", aVal: "المدة",
+        aPrice: "السعر", aPerGb: "السعر / GB", aNet: "الشبكة", aReg: "النطاق", aHot: "Hotspot",
+        aCalls: "مكالمات محلية", aCov: "التغطية", aAct: "التفعيل", aVer: "آخر تحقق", aActBtn: "الاختيار",
+        yes: "نعم", no: "لا",
+        repTitle: "الإبلاغ عن سعر قديم أو مشكلة",
+        repSub: "نموذج تجريبي محلي (بدون خادم خلفي) يوضح قناة الشكاوى والتصحيحات المستهدفة بالرد خلال 48 ساعة.",
+        repPlanLbl: "الباقة", repTypeLbl: "نوع الملاحظة",
+        repOptPrice: "السعر تغيّر لدى المزوّد", repOptCov: "تصحيح ملاحظة تغطية", repOptLink: "رابط الشريك لا يعمل", repOptOther: "استفسار أو شكوى أخرى",
+        repMsgLbl: "التفاصيل", repMsgPh: "اكتب السعر المحدّث أو وصف المشكلة...", repSubmit: "إرسال البلاغ",
+        repToast: "شكراً لك! تم استلام بلاغك (عرض تجريبي) — هدف الرد خلال 48 ساعة.",
+        cookieText: "نحفظ تفضيل اللغة والمظهر محلياً فقط (متوافق مع قانون 24/2023 وGDPR). هل توافق؟",
+        cookieYes: "موافق", cookieNo: "رفض"
+      }
+    };
+
+    /* =====================================================================
+       4) MODULE ICONS & STATE
+       ===================================================================== */
+    const MOD_ICONS = [
+      `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>`,
+      `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"/></svg>`,
+      `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L16 10l-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9L2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>`,
+      `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 10-4 4-4-4"/></svg>`,
+      `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/></svg>`
+    ];
+
+    const state = {
+      lang: "en",
+      theme: null,
+      curr: "USD",
+      size: "all",
+      days: "all",
+      feat: "all",
+      sort: "price-asc",
+      search: "",
+      compareIds: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let toastTimer = null;
+
+    function t(k) { return I18N[state.lang][k]; }
+    function esc(v) {
+      return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+    }
+    function readStore(k) { try { return localStorage.getItem(k); } catch { return null; } }
+    function writeStore(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function usdOf(plan) { return plan.jd / CONFIG.jdPerUsd; }
+    function fmtPrimary(plan) {
+      if (state.curr === "USD") return "$" + usdOf(plan).toFixed(2);
+      return plan.jd.toFixed(2) + (state.lang === "ar" ? " د.أ" : " JD");
+    }
+    function fmtSecondary(plan) {
+      if (state.curr === "USD") return "≈ " + plan.jd.toFixed(2) + (state.lang === "ar" ? " د.أ" : " JD");
+      return "≈ $" + usdOf(plan).toFixed(2) + " USD";
+    }
+    function fmtPerGb(plan) {
+      if (plan.unlimited) return t("fairUse");
+      if (state.curr === "USD") return t("perGb")((usdOf(plan) / plan.gb).toFixed(2), "$");
+      return t("perGb")((plan.jd / plan.gb).toFixed(2), state.lang === "ar" ? "د.أ" : "JD");
+    }
+    function fmtData(plan) {
+      return plan.unlimited ? t("unlimited") : `${plan.gb} GB`;
+    }
+
+    /* Zero-gap continuous GB partition:
+       all | small (<=3) | mid (>3..<=10) | high (>10..<20) | max (>=20 or unlimited) */
+    function matchSize(plan) {
+      if (state.size === "all") return true;
+      if (state.size === "small") return !plan.unlimited && plan.gb <= 3;
+      if (state.size === "mid") return !plan.unlimited && plan.gb > 3 && plan.gb <= 10;
+      if (state.size === "high") return !plan.unlimited && plan.gb > 10 && plan.gb < 20;
+      if (state.size === "max") return plan.unlimited || plan.gb >= 20;
+      return true;
+    }
+
+    /* =====================================================================
+       5) THEME TOGGLE
+       ===================================================================== */
+    function isDarkNow() {
+      if (state.theme === "dark") return true;
+      if (state.theme === "light") return false;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    function applyTheme() {
+      if (state.theme) document.documentElement.setAttribute("data-theme", state.theme);
+      else document.documentElement.removeAttribute("data-theme");
+      $("themeIcon").innerHTML = isDarkNow()
+        ? `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`
+        : `<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>`;
+    }
+
+    /* =====================================================================
+       6) TRIP DATA ESTIMATOR (every combo maps to ≥1 real plan)
+       ===================================================================== */
+    function computeEstimate() {
+      const days = $("estDays").value;
+      const usage = $("estUsage").value;
+      let rec = "10–15 GB", targetSize = "mid", targetDays = "all";
+      if (usage === "light") {
+        if (days === "7") { rec = "2–3 GB"; targetSize = "small"; targetDays = "7"; }
+        else if (days === "15") { rec = "5 GB"; targetSize = "mid"; targetDays = "15"; }
+        else { rec = "15 GB"; targetSize = "high"; targetDays = "30"; }
+      } else if (usage === "moderate") {
+        if (days === "7") { rec = "5–10 GB"; targetSize = "mid"; targetDays = "all"; }
+        else if (days === "15") { rec = "10 GB"; targetSize = "mid"; targetDays = "15"; }
+        else { rec = "15–20 GB"; targetSize = "high"; targetDays = "30"; }
+      } else {
+        if (days === "7") { rec = "Unlimited"; targetSize = "max"; targetDays = "7"; }
+        else if (days === "15") { rec = "20+ GB"; targetSize = "max"; targetDays = "all"; }
+        else { rec = "20–50 GB"; targetSize = "max"; targetDays = "30"; }
+      }
+      $("estRecVal").textContent = rec;
+      return { targetSize, targetDays };
+    }
+
+    /* =====================================================================
+       7) FILTER, SORT & RENDER
+       ===================================================================== */
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return PLANS.filter((p) => {
+        if (!matchSize(p)) return false;
+        if (state.days === "7" && p.days > 7) return false;
+        if (state.days === "15" && (p.days < 8 || p.days > 15)) return false;
+        if (state.days === "30" && p.days < 16) return false;
+        if (state.feat === "hotspot" && !p.hotspot) return false;
+        if (state.feat === "calls" && !p.calls) return false;
+        if (state.feat === "5g" && !p.network.includes("5G")) return false;
+        if (state.feat === "reg" && p.region !== "reg") return false;
+        if (q) {
+          const hay = [p.provider.en, p.provider.ar, p.name.en, p.name.ar, p.coverage.en, p.coverage.ar, p.network].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        switch (state.sort) {
+          case "price-desc": return b.jd - a.jd;
+          case "data-desc": return (b.unlimited ? 1000 : b.gb) - (a.unlimited ? 1000 : a.gb);
+          case "days-desc": return b.days - a.days;
+          case "value": return (a.jd / (a.unlimited ? 50 : a.gb)) - (b.jd / (b.unlimited ? 50 : b.gb));
+          default: return a.jd - b.jd;
+        }
+      });
+    }
+
+    function renderChips() {
+      const defs = [
+        ["all", "szAll"],
+        ["small", "szSmall"],
+        ["mid", "szMid"],
+        ["high", "szHigh"],
+        ["max", "szMax"]
+      ];
+      $("sizeChips").innerHTML = defs.map(([val, key]) =>
+        `<button type="button" class="chip" data-size="${val}" aria-pressed="${state.size === val}">${esc(t(key))}</button>`
+      ).join("");
+    }
+
+    function renderPlans() {
+      const list = getFiltered();
+      $("resultsCount").textContent = t("count")(list.length);
+      if (!list.length) {
+        $("grid").innerHTML = `<div class="empty-state">${esc(t("empty"))}</div>`;
+        return;
+      }
+      $("grid").innerHTML = list.map((p) => {
+        const selected = state.compareIds.includes(p.id);
+        const badgeHtml = p.badge ? `<span class="badge ${esc(p.badge.cls)}">${esc(p.badge[state.lang])}</span>` : "";
+        return `
+          <article class="card ${selected ? "selected" : ""}">
+            <div class="card-top">
+              <div>
+                <div class="prov-label">${esc(p.provider[state.lang])}</div>
+                <h3>${esc(p.name[state.lang])}</h3>
+              </div>
+              ${badgeHtml}
+            </div>
+
+            <div class="gb-row">
+              <span class="gb num">${esc(fmtData(p))}</span>
+              <span class="validity-pill num">${p.days} ${esc(t("daysUnit"))} · ${esc(p.network)}</span>
+            </div>
+
+            <div class="tags">
+              <span class="tag">${esc(p.region === "reg" ? t("regTag") : t("joOnly"))}</span>
+              <span class="tag ${p.hotspot ? "" : "no"}">${esc(p.hotspot ? t("hotTag") : t("noHotTag"))}</span>
+              <span class="tag">${esc(p.calls ? t("callsTag") : t("dataOnly"))}</span>
+            </div>
+
+            <p class="card-note"><strong>${esc(t("covLbl"))}</strong> ${esc(p.coverage[state.lang])}</p>
+
+            <div class="price-block">
+              <div>
+                <div class="price-main num">${esc(fmtPrimary(p))}</div>
+                <div class="price-sub num">${esc(fmtSecondary(p))}</div>
+              </div>
+              <span class="price-unit num">${esc(fmtPerGb(p))}</span>
+            </div>
+
+            <div class="card-meta">
+              <span>${esc(t("verLbl"))} <strong>${esc(p.verified[state.lang])}</strong></span>
+              <span class="badge sample">${esc(t("sampleTag"))}</span>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="btn btn-dark btn-sm" data-choose="${esc(p.id)}">${esc(t("choose"))}</button>
+              <button type="button" class="btn ${selected ? "btn-green" : "btn-outline"} btn-sm" data-cmp="${esc(p.id)}">${esc(selected ? t("cmpAdded") : t("cmpAdd"))}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderStatic() {
+      $("stepsGrid").innerHTML = t("steps").map((s, i) =>
+        `<div class="step-card"><span class="step-num">${i + 1}</span><p>${esc(s)}</p></div>`
+      ).join("");
+
+      $("modulesGrid").innerHTML = t("mods").map(([title, desc], i) =>
+        `<article class="mod-card"><div class="mod-ico">${MOD_ICONS[i]}</div><div><h3>${esc(title)}</h3><p>${esc(desc)}</p></div></article>`
+      ).join("");
+
+      $("faqList").innerHTML = t("faqs").map(([q, a, hasBtn]) =>
+        `<details class="faq-item"><summary>${esc(q)}</summary><div class="faq-body">${esc(a)}${hasBtn ? ` <button type="button" class="btn btn-outline btn-sm" style="margin-inline-start:0.4rem; margin-top:0.5rem;" data-open-report="1">${esc(t("reportBtn"))}</button>` : ""}</div></details>`
+      ).join("");
+
+      $("inviteList").innerHTML = t("inviteItems").map((item) => `<li>${esc(item)}</li>`).join("");
+
+      $("reportPlan").innerHTML = PLANS.map((p) =>
+        `<option value="${esc(p.id)}">${esc(p.provider[state.lang])} — ${esc(p.name[state.lang])}</option>`
+      ).join("");
+    }
+
+    function renderCompareBar() {
+      const bar = $("compareBar");
+      const cookie = $("cookieBanner");
+      if (!state.compareIds.length) {
+        bar.classList.remove("open");
+        cookie.classList.remove("lifted");
+        return;
+      }
+      bar.classList.add("open");
+      cookie.classList.add("lifted");
+      $("compareBarText").textContent = t("cmpBar")(state.compareIds.length);
+      $("compareChips").innerHTML = state.compareIds.map((id) => {
+        const p = PLANS.find((x) => x.id === id);
+        return p ? `<span class="c-chip">${esc(p.name[state.lang])}</span>` : "";
+      }).join("");
+    }
+
+    function applyLang() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.title = t("title");
+      $("langBtn").textContent = t("langBtn");
+
+      document.querySelectorAll("[data-i]").forEach((el) => {
+        const k = el.getAttribute("data-i");
+        if (typeof I18N[state.lang][k] === "string") el.textContent = I18N[state.lang][k];
+      });
+      document.querySelectorAll("[data-i-html]").forEach((el) => {
+        const k = el.getAttribute("data-i-html");
+        if (typeof I18N[state.lang][k] === "string") el.innerHTML = I18N[state.lang][k];
+      });
+      document.querySelectorAll("[data-i-ph]").forEach((el) => {
+        const k = el.getAttribute("data-i-ph");
+        if (typeof I18N[state.lang][k] === "string") el.setAttribute("placeholder", I18N[state.lang][k]);
+      });
+
+      document.querySelectorAll("[data-curr]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.curr === state.curr ? "true" : "false");
+      });
+
+      computeEstimate();
+      renderChips();
+      renderStatic();
+      renderPlans();
+      renderCompareBar();
+    }
+
+    /* =====================================================================
+       8) MODALS & COMPATIBILITY CHECK
+       ===================================================================== */
+    let lastFocus = null;
+    function openModal(id) {
+      lastFocus = document.activeElement;
+      $(id).classList.add("open");
+      const x = $(id).querySelector(".x-btn");
+      if (x) x.focus();
+    }
+    function closeModal(id) {
+      const el = $(id);
+      const was = el.classList.contains("open");
+      el.classList.remove("open");
+      if (was && !document.querySelector(".modal-backdrop.open") && lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    function openPlanModal(id) {
+      const p = PLANS.find((x) => x.id === id);
+      if (!p) return;
+      $("planSummary").innerHTML = `
+        <div class="summary-row"><span>${esc(t("aProv"))}</span><strong>${esc(p.provider[state.lang])}</strong></div>
+        <div class="summary-row"><span>${esc(t("aPlan"))}</span><strong>${esc(p.name[state.lang])}</strong></div>
+        <div class="summary-row"><span>${esc(t("aData"))}</span><strong class="num">${esc(fmtData(p))} · ${p.days} ${esc(t("daysUnit"))}</strong></div>
+        <div class="summary-row"><span>${esc(t("aPrice"))}</span><strong class="num" style="color:var(--r)">${esc(fmtPrimary(p))} (${esc(fmtSecondary(p))})</strong></div>
+        <div class="summary-row"><span>${esc(t("aNet"))}</span><strong class="num">${esc(p.network)}</strong></div>
+        <div class="summary-row"><span>${esc(t("aVer"))}</span><strong>${esc(p.verified[state.lang])}</strong></div>
+      `;
+      $("partnerGoBtn").href = p.url;
+      $("partnerGoBtn").textContent = `${t("continuePartner")} ${p.provider[state.lang]}`;
+      closeModal("compareModal");
+      openModal("planModal");
+    }
+
+    function openCompareModal() {
+      const selected = state.compareIds.map((id) => PLANS.find((p) => p.id === id)).filter(Boolean);
+      if (!selected.length) return;
+      const rows = [
+        [t("aProv"), (p) => esc(p.provider[state.lang])],
+        [t("aData"), (p) => `<strong class="num" style="color:var(--g)">${esc(fmtData(p))}</strong>`],
+        [t("aVal"), (p) => `<span class="num">${p.days}</span> ${esc(t("daysUnit"))}`],
+        [t("aPrice"), (p) => `<strong class="num" style="color:var(--r)">${esc(fmtPrimary(p))}</strong><br /><span style="color:var(--mut); font-size:0.8em" class="num">${esc(fmtSecondary(p))}</span>`],
+        [t("aPerGb"), (p) => `<span class="num">${esc(fmtPerGb(p))}</span>`],
+        [t("aNet"), (p) => `<span class="num">${esc(p.network)}</span>`],
+        [t("aReg"), (p) => esc(p.region === "reg" ? t("regTag") : t("joOnly"))],
+        [t("aHot"), (p) => esc(p.hotspot ? t("yes") : t("no"))],
+        [t("aCalls"), (p) => esc(p.calls ? t("yes") : t("no"))],
+        [t("aCov"), (p) => esc(p.coverage[state.lang])],
+        [t("aAct"), (p) => esc(p.activation[state.lang])],
+        [t("aVer"), (p) => esc(p.verified[state.lang])],
+        [t("aActBtn"), (p) => `<button type="button" class="btn btn-green btn-sm" data-choose="${esc(p.id)}">${esc(t("choose"))}</button>`]
+      ];
+      $("compareTableWrap").innerHTML = `
+        <table class="cmp-table">
+          <thead><tr><th>${esc(t("aFeat"))}</th>${selected.map((p) => `<th>${esc(p.name[state.lang])}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map(([lbl, fn]) => `<tr><th>${esc(lbl)}</th>${selected.map((p) => `<td>${fn(p)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>`;
+      openModal("compareModal");
+    }
+
+    function checkDevice() {
+      const raw = $("deviceInput").value.trim();
+      const out = $("checkerResult");
+      out.className = "checker-result";
+      if (!raw) { out.textContent = t("compatHint"); return; }
+
+      const likelyOk = /iphone\s*(xs|xr|1[1-9]|se\s*[23])|pixel\s*([4-9]|1[0-1])|galaxy\s*(s2[0-9]|z\s*flip|z\s*fold|note\s*20)|\bs2[0-9]\b|xiaomi\s*1[3-5]|oneplus\s*1[1-4]/i;
+      const likelyNo = /iphone\s*([5-8]|x\b|10\b)|galaxy\s*s([7-9]|10)\b|pixel\s*[1-2]\b/i;
+
+      if (likelyOk.test(raw)) {
+        out.classList.add("ok");
+        out.textContent = t("compatOk");
+      } else if (likelyNo.test(raw)) {
+        out.classList.add("warn");
+        out.textContent = t("compatNo");
+      } else {
+        out.classList.add("warn");
+        out.textContent = t("compatUnknown");
+      }
+    }
+
+    /* =====================================================================
+       9) INIT & EVENTS
+       ===================================================================== */
+    function init() {
+      $("supportEmail").href = `mailto:${CONFIG.supportEmail}`;
+      $("supportEmail").textContent = CONFIG.supportEmail;
+
+      const consent = readStore("yj_consent");
+      if (consent === "accepted") {
+        const savedLang = readStore("yj_lang");
+        const savedTheme = readStore("yj_theme");
+        if (savedLang === "en" || savedLang === "ar") state.lang = savedLang;
+        if (savedTheme === "light" || savedTheme === "dark") state.theme = savedTheme;
+      } else if (!consent) {
+        $("cookieBanner").classList.add("open");
+      }
+
+      applyTheme();
+      applyLang();
+
+      $("langBtn").addEventListener("click", () => {
+        state.lang = state.lang === "en" ? "ar" : "en";
+        if (readStore("yj_consent") === "accepted") writeStore("yj_lang", state.lang);
+        applyLang();
+      });
+
+      $("themeBtn").addEventListener("click", () => {
+        state.theme = isDarkNow() ? "light" : "dark";
+        if (readStore("yj_consent") === "accepted") writeStore("yj_theme", state.theme);
+        applyTheme();
+      });
+
+      $("estDays").addEventListener("change", computeEstimate);
+      $("estUsage").addEventListener("change", computeEstimate);
+      $("estApplyBtn").addEventListener("click", () => {
+        const { targetSize, targetDays } = computeEstimate();
+        state.size = targetSize;
+        state.days = targetDays;
+        $("daysFilter").value = targetDays;
+        renderChips();
+        renderPlans();
+        showToast(t("estToast"));
+        $("grid").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      $("searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderPlans(); });
+      $("daysFilter").addEventListener("change", (e) => { state.days = e.target.value; renderPlans(); });
+      $("featureFilter").addEventListener("change", (e) => { state.feat = e.target.value; renderPlans(); });
+      $("sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderPlans(); });
+
+      $("resetBtn").addEventListener("click", () => {
+        state.search = ""; state.size = "all"; state.days = "all"; state.feat = "all"; state.sort = "price-asc";
+        $("searchInput").value = ""; $("daysFilter").value = "all"; $("featureFilter").value = "all"; $("sortSelect").value = "price-asc";
+        renderChips();
+        renderPlans();
+      });
+
+      $("checkDeviceBtn").addEventListener("click", checkDevice);
+      $("deviceInput").addEventListener("keydown", (e) => { if (e.key === "Enter") checkDevice(); });
+
+      $("compareNowBtn").addEventListener("click", openCompareModal);
+      $("compareClearBtn").addEventListener("click", () => {
+        state.compareIds = [];
+        renderPlans();
+        renderCompareBar();
+      });
+
+      $("footerReportBtn").addEventListener("click", () => openModal("reportModal"));
+      $("reportForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        $("reportForm").reset();
+        closeModal("reportModal");
+        showToast(t("repToast"));
+      });
+
+      $("cookieAccept").addEventListener("click", () => {
+        writeStore("yj_consent", "accepted");
+        writeStore("yj_lang", state.lang);
+        if (state.theme) writeStore("yj_theme", state.theme);
+        $("cookieBanner").classList.remove("open");
+      });
+      $("cookieDecline").addEventListener("click", () => {
+        writeStore("yj_consent", "declined");
+        $("cookieBanner").classList.remove("open");
+      });
+
+      document.addEventListener("click", (e) => {
+        const sz = e.target.closest("[data-size]");
+        if (sz) { state.size = sz.dataset.size; renderChips(); renderPlans(); return; }
+
+        const cur = e.target.closest("[data-curr]");
+        if (cur) {
+          state.curr = cur.dataset.curr;
+          document.querySelectorAll("[data-curr]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.curr === state.curr ? "true" : "false"));
+          renderPlans();
+          return;
+        }
+
+        const ch = e.target.closest("[data-choose]");
+        if (ch) { openPlanModal(ch.dataset.choose); return; }
+
+        const cm = e.target.closest("[data-cmp]");
+        if (cm) {
+          const id = cm.dataset.cmp;
+          const idx = state.compareIds.indexOf(id);
+          if (idx >= 0) state.compareIds.splice(idx, 1);
+          else if (state.compareIds.length >= 3) { showToast(t("cmpLimit")); return; }
+          else state.compareIds.push(id);
+          renderPlans();
+          renderCompareBar();
+          return;
+        }
+
+        const dev = e.target.closest("[data-device]");
+        if (dev) { $("deviceInput").value = dev.dataset.device; checkDevice(); return; }
+
+        const st = e.target.closest("[data-store]");
+        if (st) { showToast(t("storeToast")(st.dataset.store)); return; }
+
+        if (e.target.closest("[data-open-report]")) { openModal("reportModal"); return; }
+
+        const cl = e.target.closest("[data-close]");
+        if (cl) { closeModal(cl.dataset.close); return; }
+
+        if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
+          closeModal(e.target.id);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Tab") {
+          const open = document.querySelector(".modal-backdrop.open");
+          if (open) {
+            const f = [...open.querySelectorAll("a[href], button, input, select, textarea")].filter((x) => x.offsetParent !== null);
+            if (f.length) {
+              const first = f[0], last = f[f.length - 1];
+              if (!open.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+              else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+              else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+          }
+        }
+        if (e.key === "Escape") {
+          closeModal("planModal");
+          closeModal("compareModal");
+          closeModal("reportModal");
+        }
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
