@@ -500,10 +500,95 @@ const CAR_BRANDS = [
 ];
 
 const ESIM_PLANS = [
-  { n: "Short Trip 3GB", gb: 3, d: 7, jd: 4.9 },
-  { n: "Explorer 10GB", gb: 10, d: 15, jd: 10.5 },
-  { n: "Data + Calls 15GB", gb: 15, d: 30, jd: 14.2 },
-  { n: "Heavy 50GB", gb: 50, d: 30, jd: 27.7 }
+  {
+    id: "yj-1",
+    n: "Weekend Pass 2GB",
+    provider: "Provider B",
+    gb: 2, d: 5, jd: 3.50,
+    network: "4G LTE",
+    hotspot: true, calls: false,
+    coverage: "Amman, Madaba, Dead Sea",
+    activation: "Instant QR ready before boarding",
+    region: "jo"
+  },
+  {
+    id: "yj-2",
+    n: "Short Trip 3GB",
+    provider: "Provider A",
+    gb: 3, d: 7, jd: 4.90,
+    network: "4G LTE",
+    hotspot: true, calls: false,
+    coverage: "Amman, Jerash, Madaba, Dead Sea and Petra",
+    activation: "Instant email QR code",
+    region: "jo"
+  },
+  {
+    id: "yj-3",
+    n: "Budget 5GB",
+    provider: "Provider A",
+    gb: 5, d: 15, jd: 6.40,
+    network: "4G LTE",
+    hotspot: false, calls: false,
+    coverage: "Amman, Jerash and Madaba",
+    activation: "Starts when connecting to a Jordanian network",
+    region: "jo"
+  },
+  {
+    id: "yj-4",
+    n: "Explorer 10GB",
+    provider: "Provider B",
+    gb: 10, d: 15, jd: 10.50,
+    network: "4G / 5G",
+    hotspot: true, calls: false,
+    coverage: "Amman, Dead Sea, Petra and Aqaba",
+    activation: "QR or partner-app installation",
+    region: "reg"
+  },
+  {
+    id: "yj-5",
+    n: "Data + Calls 15GB",
+    provider: "Provider C",
+    gb: 15, d: 30, jd: 14.20,
+    network: "4G / 5G",
+    hotspot: true, calls: true,
+    coverage: "Major cities and highways",
+    activation: "Passport verification may apply",
+    region: "jo"
+  },
+  {
+    id: "yj-6",
+    n: "Extended Stay 20GB",
+    provider: "Provider D",
+    gb: 20, d: 30, jd: 16.00,
+    network: "4G / 5G",
+    hotspot: true, calls: false,
+    coverage: "Amman, Irbid, Ajloun, Dead Sea, Petra and Aqaba",
+    activation: "Manual setup or QR code",
+    region: "reg"
+  },
+  {
+    id: "yj-7",
+    n: "Unlimited Data (7d)",
+    provider: "Provider E",
+    gb: 999, d: 7, jd: 18.50,
+    network: "4G / 5G",
+    hotspot: false, calls: false,
+    unlimited: true,
+    coverage: "Main tourist cities",
+    activation: "Partner app activation",
+    region: "jo"
+  },
+  {
+    id: "yj-8",
+    n: "Heavy Data 50GB",
+    provider: "Provider F",
+    gb: 50, d: 30, jd: 27.70,
+    network: "4G / 5G",
+    hotspot: true, calls: false,
+    coverage: "Broad coverage across governorates and major highways",
+    activation: "Instant QR code with hotspot support",
+    region: "jo"
+  }
 ];
 
 // Accurate simplified GeoJSON border polygon for Jordan
