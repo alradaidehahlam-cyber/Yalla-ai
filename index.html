@@ -736,66 +736,27 @@ async function openChat(prefill){
  getSample().then(()=>renderChatHead());getDict().then(()=>{$("mic").style.display=(DICT||window.SpeechRecognition||window.webkitSpeechRecognition)?"":"none"});
  if(typeof prefill==="string"&&prefill)ask(prefill);else setTimeout(()=>$("ci").focus(),350)}
 function closeChat(){$("chat").classList.remove("on");if(window.speechSynthesis)speechSynthesis.cancel()}
- function getAIContext() {
-  return {
-    places: PLACES.map(p => ({
-      name: T(p.n),
-      description: T(p.d),
-      tip: T(p.tip)
-    })),
-    restaurants: Object.entries(INFO).map(([id, item]) => ({
-      id,
-      price: item.price ? T(item.price) : null,
-      hours: item.hours ? T(item.hours) : null,
-      menu: item.menu || []
-    }))
+async function ask(text){
+ text=(text||"").trim();if(!text||S.busy)return;$("ci").value="";S.chat.forEach(m=>{if(m.fu)m.fu=[]});
+ addMsg({role:"u",text});const m={role:"b",text:"",typing:true,places:[],foods:[]};addMsg(m);S.busy=true;renderChat();
+ try{
+  const history=S.chat.filter(x=>!x.typing&&x.text).slice(-12,-1).map(x=>({role:x.role==="u"?"user":"model",text:String(x.text).slice(0,4000)}));
+  const context={
+   app:"Yalla Jordan",
+   places:PLACES.map(p=>({id:p.id,name:p.n,region:p.r,description:p.d,tip:p.tip})),
+   restaurants:FOOD.map(f=>({id:f.id,name:f.name,region:f.r,type:f.t,description:f.k,address:f.addr,tags:f.tg||[]})),
+   regions:typeof REGIONS!=="undefined"?REGIONS:[]
   };
-} 
-async function ask(text){text=(text||"").trim();if(!text||S.busy)return;$("ci").value="";S.chat.forEach(m=>{if(m.fu)m.fu=[]});
- addMsg({role:"u",text});const m={role:"b",text:"",typing:true};addMsg(m);S.busy=true;
-try {
-  const history = S.chat
-    .slice(0, -2)
-    .filter(x => !x.typing && x.text)
-    .slice(-12)
-    .map(x => ({
-      role: x.role === "u" ? "user" : "model",
-      text: x.text
-    }));
-
-  const response = await fetch(
-    "https://yalla-ai.onrender.com/api/chat",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: text,
-        history,
-context: getAIContext()
-      })
-    }
-  );
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error || "Server error");
-  }
-
-  m.text = data.reply || "لم يصل رد من المساعد.";
-
-} catch (e) {
-  console.error("Yalla AI:", e);
-  m.text = "عذراً، تعذر الاتصال بالمساعد. حاول مرة ثانية.";
-} finally {
-  m.typing = false;
-  S.busy = false;
-  renderChat();
-
-  if (S.speak) speakText(m.text);
-}
+  const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,history,context})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Yalla AI service unavailable");
+  m.text=String(data.reply||"").trim()||L("I couldn't answer that.","ما قدرت أجهز إجابة هالمرة.");
+  const parsed=splitFU(m.text);m.text=parsed[0];m.fu=parsed[1];
+ }catch(e){
+  const l=localAnswer(text);m.text=l.text;m.places=l.places;m.foods=l.foods;m.plan=l.plan;m.fu=l.fu;
+  if(!m.text)m.text=L("Yalla AI is temporarily unavailable. Please try again shortly.","مساعد يلا مش متاح حالياً. جرّب مرة ثانية بعد شوي.");
+ }
+ m.typing=false;S.busy=false;renderChat();if(S.speak)speakText(m.text)
 }
 /* offline fallback: rule-based guide (used when the AI service is unavailable) */
 let _dflt=0;
