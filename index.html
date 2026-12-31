@@ -925,13 +925,20 @@ async function ask(text){
  addMsg({role:"u",text});const m={role:"b",text:"",typing:true,places:[],foods:[]};addMsg(m);S.busy=true;renderChat();
  try{
   const history=S.chat.filter(x=>!x.typing&&x.text).slice(-12,-1).map(x=>({role:x.role==="u"?"user":"model",text:String(x.text).slice(0,4000)}));
-  const context={
-   app:"Yalla Jordan",
-   places:PLACES.map(p=>({id:p.id,name:p.n,region:p.r,description:p.d,tip:p.tip})),
-   restaurants:FOOD.map(f=>{const i=INFO[f.id]||{};return {id:f.id,name:f.name,governorate:govForRecord(f),type:f.t,description:f.k,address:f.addr,tags:f.tg||[],menu:i.menu||[],priceNote:i.price||null,hours:i.hours||null,publicRating:i.rate||null,teamRating:teamDemoRating(f.id),teamRatingIsDemo:true}}),
-   regions:GOVERNORATES,
-   dataPolicy:"Team ratings are fictional demo placeholders, not real visits or reviews. Menu highlights are not complete menus. Prices are estimates only where explicitly marked; do not present missing prices as known."
-  };
+ const context={
+  app:"Yalla Jordan",
+  lang:S.lang,
+  places:PLACES.map(p=>({id:p.id,name:p.n,region:p.r,description:p.d,tip:p.tip})),
+  restaurants:FOOD.map(f=>{
+    const i=INFO[f.id]||{};
+    return {id:f.id,name:f.name,governorate:govForRecord(f),type:f.t,description:f.k,address:f.addr,tags:f.tg||[],menu:i.menu||[],price:i.price||null,rating:i.rate||null};
+  }),
+  regions:GOVERNORATES,
+  carRental:CAR_BRANDS,
+  airports:AIRPORTS,
+  esimPlans:ESIM_PLANS,
+  dataPolicy:"Team ratings are fictional demo placeholders, not real customer reviews. Menu highlights are not complete menus. Prices are estimates only where stated."
+};
   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,history,context})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||"Yalla AI service unavailable");
