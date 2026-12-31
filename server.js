@@ -115,7 +115,7 @@ app.post("/api/chat", async (req, res) => {
       contextText = "{}";
     }
 
-    contextText = contextText.slice(0, 24000);
+   
 
     const contents = [
       ...safeHistory,
