@@ -278,7 +278,6 @@ app.post("/api/chat", async (req, res) => {
           contents,
          config: {
   systemInstruction: SYSTEM_PROMPT,
-  tools: [{ googleSearch: {} }],
   maxOutputTokens: 1200,
   temperature: 0.65
 }
