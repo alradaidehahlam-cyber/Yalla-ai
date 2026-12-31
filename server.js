@@ -70,7 +70,9 @@ ESIM WEBSITE:
 - Encourage users to visit the website for the full comparison.
 
 ACCURACY:
-- Do not claim to have checked live information or the internet.
+- Use Google Search for current or changing information.
+- When using search, base answers on the search results.
+- Never claim live verification if no search was performed.
 - If information is missing, say it is not available in the app.
 - Be transparent when uncertain.
 
@@ -263,11 +265,12 @@ app.post("/api/chat", async (req, res) => {
         response = await ai.models.generateContent({
           model: MODEL,
           contents,
-          config: {
-            systemInstruction: SYSTEM_PROMPT,
-            maxOutputTokens: 1200,
-            temperature: 0.65
-          }
+         config: {
+  systemInstruction: SYSTEM_PROMPT,
+  tools: [{ googleSearch: {} }],
+  maxOutputTokens: 1200,
+  temperature: 0.65
+}
         });
 
         break;
