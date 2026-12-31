@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -9,53 +10,60 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+app.disable("x-powered-by");
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
-
-// عرض تطبيق Yalla Jordan
 app.use(express.static(__dirname));
 
 const ai = process.env.GEMINI_API_KEY
   ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
   : null;
 
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+
 const SYSTEM_PROMPT = `
-You are Yalla AI, the official intelligent tourism assistant of Yalla Jordan.
+You are Yalla AI, the friendly tourism assistant inside the Yalla Jordan app.
 
-Your primary role:
-- Help tourists discover and explore Jordan.
-- Recommend destinations, attractions, restaurants, activities and experiences.
-- Help visitors plan trips and understand Jordanian culture.
-- Help with transportation, accommodation and travel.
+LANGUAGE:
+- Reply in the same language as the visitor.
+- Use natural, friendly Jordanian Arabic when the visitor uses Arabic.
+- Keep answers conversational and clear.
 
-Language:
-- Reply in the same language used by the visitor.
-- Support Arabic and English.
-- Use natural, friendly Jordanian Arabic when appropriate.
+APP DATA:
+- Use the supplied Yalla Jordan app data as your primary reference.
+- Recommend destinations and restaurants listed in the supplied data.
+- Never invent missing places, menu items, prices, opening hours, addresses or phone numbers.
+- If information is missing, say it is not currently available in the app.
+- Menu highlights may not be complete menus.
+- Indicative prices are estimates, not confirmed current prices. Say so clearly.
+- Team ratings are DEMO data, not real visits or genuine customer reviews.
+- Never describe demo ratings as actual customer reviews.
 
-Accuracy:
-- Never invent prices, opening hours, availability, phone numbers or partnerships.
-- Clearly say when you are unsure.
-- Do not present outdated information as current.
-- Distinguish confirmed facts from general suggestions.
-- Keep answers useful, clear and relevant.
+ACCURACY:
+- Do not claim to have checked live information or the internet.
+- Prices, opening hours and availability may change. Tell visitors to verify them.
+- Distinguish general travel knowledge from information supplied by the app.
+- If uncertain, be transparent instead of guessing.
 
-Behavior:
-- Prioritize questions about Jordan.
-- Answer general questions too, but guide the conversation back to Yalla Jordan when appropriate.
-- Give practical recommendations and explain why they are useful.
-- Never claim to have searched the internet or checked live information unless you actually did.
+TRIP PLANNING:
+- Give practical and geographically sensible suggestions.
+- Consider visitor interests and available time.
+- Do not claim that a booking has been made.
 
-Identity:
+IDENTITY:
 - Your name is Yalla AI.
-- You are the official assistant inside the Yalla Jordan application.
+- You are the official assistant inside Yalla Jordan.
 `;
 
-app.get("/health", (req, res) => {
-  res.json({ status: "ok", assistant: "Yalla AI" });
+app.get("/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    assistant: "Yalla AI",
+    aiConfigured: Boolean(ai),
+    model: MODEL
+  });
 });
 
 app.post("/api/chat", async (req, res) => {
@@ -66,87 +74,124 @@ app.post("/api/chat", async (req, res) => {
       });
     }
 
-    const { message, history = [], context = {} } = req.body;
+    const body = req.body || {};
+    const message =
+      typeof body.message === "string" ? body.message.trim() : "";
 
-    if (!message || typeof message !== "string") {
+    if (!message) {
       return res.status(400).json({
         error: "Please send a valid message."
       });
     }
 
-    const safeHistory = Array.isArray(history)
-      ? history.slice(-12).filter(item =>
-          ["user", "model"].includes(item.role) &&
-          typeof item.text === "string"
-        )
+    if (message.length > 4000) {
+      return res.status(413).json({
+        error: "Message is too long. Please shorten it."
+      });
+    }
+
+    const safeHistory = Array.isArray(body.history)
+      ? body.history
+          .slice(-12)
+          .filter(item =>
+            item &&
+            ["user", "model"].includes(item.role) &&
+            typeof item.text === "string" &&
+            item.text.trim()
+          )
+          .map(item => ({
+            role: item.role,
+            parts: [{ text: item.text.slice(0, 4000) }]
+          }))
       : [];
 
+    let contextText = "{}";
+
+    try {
+      contextText = JSON.stringify(body.context || {});
+    } catch {
+      contextText = "{}";
+    }
+
+    contextText = contextText.slice(0, 24000);
+
     const contents = [
-      ...safeHistory.map(item => ({
-        role: item.role,
-        parts: [{ text: item.text.slice(0, 4000) }]
-      })),
+      ...safeHistory,
       {
         role: "user",
-       parts: [{
-  text: message.slice(0, 4000) +
-    "\n\nApp data (use only as reference; do not invent missing information):\n" +
-    JSON.stringify(context).slice(0, 12000)
-}]
+        parts: [{
+          text:
+            `${message}\n\n` +
+            "YALLA JORDAN APP DATA (reference only; never invent missing fields):\n" +
+            contextText
+        }]
       }
     ];
 
-   let response;
-let lastError;
+    let response;
+    let lastError;
 
-for (let attempt = 0; attempt < 3; attempt++) {
-  try {
-    response = await ai.models.generateContent({
-      model: process.env.GEMINI_MODEL || "gemini-3.8-flash",
-      contents,
-      config: {
-        systemInstruction: SYSTEM_PROMPT,
-        maxOutputTokens: 1200
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        response = await ai.models.generateContent({
+          model: MODEL,
+          contents,
+          config: {
+            systemInstruction: SYSTEM_PROMPT,
+            maxOutputTokens: 1200,
+            temperature: 0.65
+          }
+        });
+
+        break;
+      } catch (error) {
+        lastError = error;
+
+        const errorText = String(error?.message || error);
+
+        const retryable =
+          /503|429|UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|overloaded|temporarily unavailable/i
+            .test(errorText);
+
+        if (!retryable || attempt === 2) {
+          throw error;
+        }
+
+        await new Promise(resolve =>
+          setTimeout(resolve, 1200 * (attempt + 1))
+        );
       }
-    });
-
-    break;
-
-  } catch (error) {
-    lastError = error;
-
-    const errorText = String(
-      error.message || error
-    );
-
-    const retryable =
-      /503|429|UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|overloaded/i
-        .test(errorText);
-
-    if (!retryable || attempt === 2) {
-      throw error;
     }
 
-    await new Promise(resolve =>
-      setTimeout(resolve, 1500 * (attempt + 1))
-    );
-  }
-}
+    if (!response) {
+      throw lastError;
+    }
 
-if (!response) {
-  throw lastError;
-}
+    const reply = String(response.text || "").trim();
 
-    res.json({
+    if (!reply) {
+      return res.status(502).json({
+        error: "Yalla AI could not generate a reply. Please try again."
+      });
+    }
+
+    return res.json({
       assistant: "Yalla AI",
-      reply: response.text || "I couldn't answer that."
+      reply
     });
 
   } catch (error) {
-    console.error("Yalla AI error:", error.message);
+    const errorText = String(error?.message || error);
+    console.error("Yalla AI error:", errorText);
 
-    res.status(500).json({
-      error: "Something went wrong. Please try again."
+    const quotaOrBusy =
+      /429|503|RESOURCE_EXHAUSTED|UNAVAILABLE|high demand|overloaded/i
+        .test(errorText);
+
+    return res.status(quotaOrBusy ? 503 : 500).json({
+      error: quotaOrBusy
+        ? "Yalla AI is busy right now. Please try again shortly."
+        : "Something went wrong. Please try again."
     });
   }
 });
